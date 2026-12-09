@@ -13,6 +13,12 @@ import random
 import sys
 import tomllib
 
+from tqdm import tqdm
+
+# import helper functions from modified reqreate functions
+from helpers_generate import *
+import osmnx as ox
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
@@ -242,7 +248,30 @@ def request_graph(attributes):
     return graph
 
 
-def generate_candidates(cfg, net):
+def generate_candidates(cfg, net, profile=False):
+    if not profile:
+        return generate_candidates_unprofiled(cfg, net)
+    else:
+        import cProfile
+        import pstats
+        import io
+        profiler = cProfile.Profile()
+        profiler.enable()
+
+        try:
+            return generate_candidates_unprofiled(cfg, net)
+        finally:
+            profiler.disable()
+
+            s = io.StringIO()
+            stats = pstats.Stats(profiler, stream=s)
+            stats.sort_stats("cumulative")
+            stats.print_stats(20)  # top 20 functions
+
+            print("\n=== PROFILING SUMMARY ===")
+            print(s.getvalue())
+
+def generate_candidates_unprofiled(cfg, net):
     """Sample request times and let REQreate fill in each trip."""
     params = {param["name"]: dict(param) for param in cfg["parameters"]}
     pdf = cfg["distributions"]["radial_distance"]
@@ -259,15 +288,31 @@ def generate_candidates(cfg, net):
     retry = cfg.get("retry_if_filtered", False)
     attempts = 0
     reqs = {}
+
+    walk_nodes = ox.convert.graph_to_gdfs(
+        net.G_walk,
+        edges=False,
+        node_geometry=False
+    )[["x", "y"]]
+
+    drive_nodes = ox.convert.graph_to_gdfs(
+        net.G_drive,
+        edges=False,
+        node_geometry=False
+    )[["x", "y"]]
+    walk_finder = NearestNodeFinder(walk_nodes)
+    drive_finder = NearestNodeFinder(drive_nodes)
+
+
     for req_idx, prebooked in enumerate(prebooked_flags):
         graph = graphs[bool(prebooked)]
         for attempt in range(1000 if retry else 1):
             attempts += 1
             distance = distance_sampler.rvs(loc=pdf["loc"], scale=pdf["scale"])
-            req = _generate_single_data_impl(
+            req = generate_req(
                 graph, net, list(graph.nodes), params, req_idx, True, distance,
                 "origin", "destination", pdf["type"], pdf["loc"], pdf["scale"], None,
-                [], 0, [], count, pd.DataFrame(),
+                [], 0, [], count, pd.DataFrame(), walk_finder, drive_finder
             )
             time = times[req_idx]
             if attempt:

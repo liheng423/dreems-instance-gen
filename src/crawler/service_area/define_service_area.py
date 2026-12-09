@@ -96,7 +96,7 @@ def crawl_pois_geofabrik(service, tags, country="belgium"):
             ("bbox_ymax", ">=", miny),
             ("bbox_ymin", "<=", maxy),
         ]
-    ).clip(service)
+    )
 
     if pois_gdf.empty:
         raise ValueError("No OSM POIs in the service area")
@@ -117,6 +117,7 @@ def crawl_pois_geofabrik(service, tags, country="belgium"):
             pois_gdf.iterrows(),
             pois_gdf.geometry.representative_point()
         )
+        if service.contains(point)
     ]
 
 def graph_from_geofabrik(operation, country, kind):
