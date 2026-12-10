@@ -115,7 +115,8 @@ function estimated_bus_trip(req) {
 }
 
 function is_sfbs(req) {
-  return 'boarding_stop_id' in req && 'alighting_stop_id' in req;
+  return 'boarding_stop_id' in req || 'alighting_stop_id' in req ||
+    (!('originnode_drive' in req) && !('destinationnode_drive' in req));
 }
 
 /** SFBS uses its saved stop pair; DAR has no bus access stops. */
@@ -181,6 +182,7 @@ function coord_key(xy) {
 function place_label(req, endpoint) {
   if (!is_sfbs(req)) return `Node ${req[`${endpoint}node_drive`]}`;
   const id = req[endpoint === 'origin' ? 'boarding_stop_id' : 'alighting_stop_id'];
+  if (!id) return endpoint === 'origin' ? 'Passenger pickup' : 'Passenger dropoff';
   return `${endpoint === 'origin' ? 'Board' : 'Alight'} at ${walk_stop_label({ name: `Stop_${id}` })}`;
 }
 
@@ -228,8 +230,10 @@ function read_reqs(data) {
           'direct_distance', 'direct_travel_time'].every((field) => Number.isFinite(req[field]))) {
       throw new Error(`Request ${key} does not match the REQreate output format.`);
     }
-    if (('boarding_stop_id' in req) !== ('alighting_stop_id' in req) || (is_sfbs(req)
-      ? !['boarding_stop_id', 'alighting_stop_id'].every((field) => typeof req[field] === 'string' && req[field])
+    const has_boarding_stop = 'boarding_stop_id' in req;
+    const has_alighting_stop = 'alighting_stop_id' in req;
+    if (has_boarding_stop !== has_alighting_stop || (is_sfbs(req)
+      ? has_boarding_stop && !['boarding_stop_id', 'alighting_stop_id'].every((field) => typeof req[field] === 'string' && req[field])
       : !['originnode_drive', 'destinationnode_drive'].every((field) => Number.isFinite(req[field])))) {
       throw new Error(`Request ${key} has invalid task endpoints.`);
     }

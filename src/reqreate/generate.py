@@ -1,7 +1,7 @@
 """Generate raw REQreate demand within a saved service area.
 
 REQreate samples request locations inside the GeoJSON and routes them on its
-adjacent OSM graphs. Walking and scheduled-bus feasibility filters run
+adjacent OSM graphs. Spatial and configured timetable-feasibility filters run
 before the raw request pool is saved.
 """
 
@@ -15,30 +15,36 @@ import tomllib
 
 from tqdm import tqdm
 
-# import helper functions from modified reqreate functions
-from helpers_generate import *
-import osmnx as ox
-
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+
+# import helper functions from modified reqreate functions
+from src.reqreate.utils.helpers_generate import *
+import osmnx as ox
 
 import networkx as nx
 import numpy as np
 import pandas as pd
 from scipy.stats import norm, uniform
 from REQreate.passenger_requests import _generate_single_data_impl
+from src.reqreate.utils.graph_utils import GraphNodeIndex
 
 from maps.area_network import build_area_net
-from filters.filters import (BASE_REQUEST_FILTERS, REQUEST_FILTERS, passes_filters,
+from filters.filters import (BASE_REQUEST_FILTERS, REQUEST_FILTERS,
+                             build_stop_matrices, index_route_stop_pairs,
+                             passes_filters, STOP_MATRIX_PATH_METHOD,
+                             STOP_MATRIX_SCHEMA_VERSION,
                              request_has_min_driving_distance,
-                             request_has_positive_travel_time, select_scheduled_bus_stops)
+                             request_has_positive_travel_time,
+                             select_bus_stops_by_combined_time)
 from filters.route_schedule import index_route_departures
 from maps.pois import load_pois, set_poi_zones
 from adapters.pool_output import write_pool
 from src.reqreate.operation.energy import consumption_kwh_per_km
 from src.output_adapters import (DAR_OUTPUT_FIELDS, GRAPH_FILES, SFBS_OUTPUT_FIELDS,
                                  available_buslines, available_graphs, busline_dir,
-                                 busline_path, create_request_dir, graph_dir, graph_path)
+                                 busline_path, create_request_dir, graph_dir, graph_path,
+                                 write_json)
 
 
 CFG_PATH = ROOT / "src/reqreate/request_gen.toml"
@@ -191,6 +197,11 @@ def load_config(task, busline_name=None):
     )
     cfg["max_walking_distance_m"] = filter_cfg["max_walking_distance_m"]
     cfg["walking_speed_mps"] = filter_cfg["walking_speed_mps"]
+    cfg["min_bus_coverage"] = filter_cfg.get("min_bus_coverage", 0.7)
+    if (isinstance(cfg["min_bus_coverage"], bool)
+            or not isinstance(cfg["min_bus_coverage"], (int, float))
+            or not 0 <= cfg["min_bus_coverage"] <= 1):
+        raise ValueError("min_bus_coverage must be a number between 0 and 1")
     cfg["parameters"] = list(filter_cfg["parameters"])
     cfg["busline_name"] = busline_name
     cfg["places"] = []
@@ -220,8 +231,57 @@ def load_config(task, busline_name=None):
     return cfg
 
 
+def read_cached_stop_matrix(path, stop_ids, value_name):
+    """Return a current, square stop matrix, or None when missing/stale/invalid."""
+    try:
+        matrix = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    values = matrix.get(value_name)
+    metadata = matrix.get("metadata", {})
+    if (matrix.get("schema_version") != STOP_MATRIX_SCHEMA_VERSION
+            or matrix.get("stop_ids") != stop_ids
+            or metadata.get("method") != STOP_MATRIX_PATH_METHOD
+            or not isinstance(values, list) or len(values) != len(stop_ids)
+            or any(not isinstance(row, list) or len(row) != len(stop_ids) for row in values)):
+        return None
+    return matrix
+
+
+def get_or_create_stop_matrices(graph, businfo, places, route_directory):
+    """Load current stop matrices or calculate and save missing/stale ones."""
+    distance_path = busline_path("distance_matrix", route_directory)
+    time_path = busline_path("time_matrix", route_directory)
+    stop_ids = sorted(
+        {str(stop["stop_id"]) for stop in businfo["stops"]}
+        | {stop["name"].removeprefix("Stop_") for stop in places}
+    )
+    distance_matrix = read_cached_stop_matrix(distance_path, stop_ids, "distances_m")
+    time_matrix = read_cached_stop_matrix(time_path, stop_ids, "times_s")
+    if distance_matrix is None or time_matrix is None:
+        new_distance_matrix, new_time_matrix = build_stop_matrices(graph, businfo, places)
+        if distance_matrix is None:
+            distance_matrix = new_distance_matrix
+            write_json(distance_path, distance_matrix)
+        if time_matrix is None:
+            time_matrix = new_time_matrix
+            write_json(time_path, time_matrix)
+    return distance_matrix, time_matrix
+
+
+def matrix_lookup(matrix, value_name):
+    """Map a stop-ID-ordered square matrix to origin/destination lookups."""
+    stop_ids = matrix["stop_ids"]
+    return {
+        (origin, destination): value
+        for row, origin in enumerate(stop_ids)
+        for column, destination in enumerate(stop_ids)
+        if (value := matrix[value_name][row][column]) is not None
+    }
+
+
 def prepare_network(cfg, area_path, poi_path):
-    """Load the service area, route timetable, and POI sampling zones."""
+    """Load graphs, route matrices, and POI sampling zones."""
     direction = cfg["distributions"]["radial_direction"]
     start, span = direction["loc"], direction["scale"]
     if direction["type"] != "uniform" or not (0 <= start < 360 and 0 <= span <= 360):
@@ -230,9 +290,17 @@ def prepare_network(cfg, area_path, poi_path):
     net.vehicle_speed_mps = cfg["vehicle_speed_mps"]
     net.radial_direction = start, span
     if cfg["task"] == "SFBS":
-        net.route_departures = index_route_departures(
-            json.loads(busline_path("businfo", busline_dir(cfg["busline_name"])).read_text(encoding="utf-8"))
+        route_directory = busline_dir(cfg["busline_name"])
+        businfo = json.loads(
+            busline_path("businfo", route_directory).read_text(encoding="utf-8")
         )
+        net.route_departures = index_route_departures(businfo)
+        distance_matrix, time_matrix = get_or_create_stop_matrices(
+            net.G_drive, businfo, cfg["places"], route_directory
+        )
+        net.stop_distances = matrix_lookup(distance_matrix, "distances_m")
+        net.route_driving_times = matrix_lookup(time_matrix, "times_s")
+        net.route_stop_pairs = index_route_stop_pairs(businfo)
     pois = load_pois(poi_path)
     set_poi_zones(net, pois, cfg["method_pois"]["cell_size_m"])
     return net
@@ -289,19 +357,8 @@ def generate_candidates_unprofiled(cfg, net):
     attempts = 0
     reqs = {}
 
-    walk_nodes = ox.convert.graph_to_gdfs(
-        net.G_walk,
-        edges=False,
-        node_geometry=False
-    )[["x", "y"]]
-
-    drive_nodes = ox.convert.graph_to_gdfs(
-        net.G_drive,
-        edges=False,
-        node_geometry=False
-    )[["x", "y"]]
-    walk_finder = NearestNodeFinder(walk_nodes)
-    drive_finder = NearestNodeFinder(drive_nodes)
+    walk_finder = GraphNodeIndex(net.G_walk)
+    drive_finder = GraphNodeIndex(net.G_drive)
 
 
     for req_idx, prebooked in enumerate(prebooked_flags):
@@ -330,7 +387,7 @@ def generate_candidates_unprofiled(cfg, net):
 
 
 def filter_requests(cfg, net, reqs):
-    """Keep feasible trips and attach scheduled bus stops when applicable."""
+    """Keep feasible trips and attach the best route stop pair when available."""
     reqs = {
         req_id: req for req_id, req in reqs.items()
         if cfg["demand_start_s"] <= req["earliest_departure"] <= cfg["simulation_end_s"]
@@ -341,7 +398,7 @@ def filter_requests(cfg, net, reqs):
     if cfg["task"] == "SFBS":
         stops = {stop["name"].removeprefix("Stop_"): stop for stop in cfg["places"]}
         for req in reqs.values():
-            selected_stops = select_scheduled_bus_stops(req, net, cfg)
+            selected_stops = select_bus_stops_by_combined_time(req, net, cfg)
             if selected_stops is None:
                 continue
             req.update(selected_stops)

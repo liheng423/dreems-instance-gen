@@ -6,9 +6,9 @@ seed = 42
 retry_if_filtered = true
 
 [simulation]
-start = "08:00:00"
-end = "12:00:00"
-demand_start = "08:00:00"
+start = "15:30:00"
+end = "17:30:00"
+demand_start = "15:30:00"
 
 # See README.md for details on the definitions of the following parameters.
 # Dynamic order placement times follow a Poisson process over simulation.start..end.

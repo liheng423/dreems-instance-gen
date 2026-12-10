@@ -14,6 +14,7 @@ BUSLINE_FILES = {
     "stops": "stops.json",
     "energy": "energy.json",
     "distance_matrix": "distance_matrix.json",
+    "time_matrix": "time_matrix.json",
 }
 GRAPH_FILES = {
     "area": "service_area.geojson",

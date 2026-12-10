@@ -46,40 +46,6 @@ COUNTS = defaultdict(int)
 
 
 import numpy as np
-from sklearn.neighbors import BallTree
-
-EARTH_RADIUS_M = 6_371_009
-
-
-class NearestNodeFinder:
-    def __init__(self, nodes):
-        """
-        nodes: DataFrame with index=node_id and columns ['x','y']
-               x=lon, y=lat
-        """
-        self.node_ids = nodes.index.to_numpy()
-
-        self.nodes_rad = np.deg2rad(
-            nodes[["y", "x"]].to_numpy()
-        )
-
-        self.tree = BallTree(
-            self.nodes_rad,
-            metric="haversine"
-        )
-
-    def nearest(self, x, y, return_dist=False):
-        point = np.deg2rad([[y, x]])
-
-        dist, pos = self.tree.query(point, k=1)
-
-        node = int(self.node_ids[pos[0, 0]])
-        distance = float(dist[0, 0] * EARTH_RADIUS_M)
-
-        if return_dist:
-            return node, distance
-
-        return node
 
 class profile_block:
     def __init__(self, name):
@@ -426,10 +392,10 @@ def generate_req(GA, network, sorted_attributes, parameters, reqid, method_poi, 
                         not_feasible_attribute = False
                         with profile_block("nearest_node_drive"):
                             #node_drive = ox.nearest_nodes(network.G_drive,point[1],point[0],)
-                            node_drive = drive_finder.nearest(point[1], point[0])
+                            node_drive = drive_finder.nearest(point[0], point[1])["node_id"]
                         with profile_block("nearest_node_walk"):
                             #node_walk = ox.nearest_nodes(network.G_walk, point[1], point[0])
-                            node_walk =walk_finder.nearest(point[1], point[0])
+                            node_walk = walk_finder.nearest(point[0], point[1])["node_id"]
                         
                         attributes[att+'node_drive'] = int(node_drive)
                         attributes[att+'node_walk'] = int(node_walk)

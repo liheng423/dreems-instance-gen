@@ -277,7 +277,8 @@ def test_generate_without_busline():
     ), patch.object(
         generate, "_generate_single_data_impl", side_effect=[valid_req, short_req]
     ), patch.object(
-        generate, "select_scheduled_bus_stops", side_effect=AssertionError("bus stops selected")
+        generate, "select_bus_stops_by_combined_time",
+        side_effect=AssertionError("bus stops selected")
     ):
         cfg["requests"] = 2
         pool = generate.generate(cfg, Path("unused"), Path("unused"))
@@ -327,9 +328,12 @@ def test_generate_without_busline():
 
 def test_generate_with_busline_saves_stop_points():
     cfg = {
-        "requests": 1, "seed": 42, "busline_name": "550",
+        "requests": 1, "seed": 42, "task": "SFBS", "busline_name": "550",
         "places": json.loads(busline_path("stops", busline_dir("550")).read_text(encoding="utf-8")),
-        "max_walking_distance_m": 1000, "simulation_end_s": 43200,
+        "max_walking_distance_m": 1000, "simulation_start_s": 30000,
+        "demand_start_s": 30000, "simulation_end_s": 43200,
+        "request_filters": (),
+        "vehicle_speed_mps": 5,
         "distributions": {"radial_direction": {"type": "uniform", "loc": 0, "scale": 360},
                           "radial_distance": {"type": "uniform", "loc": 500, "scale": 0}},
         "attributes": {"origin": {}, "destination": {}, "order_place_time": {}},
@@ -340,17 +344,22 @@ def test_generate_with_busline_saves_stop_points():
     drive.add_node(2, x=6.2, y=49.6)
     stops = cfg["places"][:2]
     req = {"reqid": 0, "originnode_drive": 1, "destinationnode_drive": 2,
-           "latest_arrival": cfg["simulation_end_s"]}
+           "is_prebooked": 0, "order_place_time": 36000, "earliest_departure": 37000,
+           "latest_arrival": 41000}
     selection = {"boarding_stop_id": stops[0]["name"].removeprefix("Stop_"),
                  "alighting_stop_id": stops[1]["name"].removeprefix("Stop_")}
     with patch.object(generate, "build_area_net", return_value=SimpleNamespace(
         G_drive=drive
     )), patch.object(generate, "index_route_departures", return_value={}), patch.object(
+        generate, "get_or_create_stop_matrices", return_value=(
+            {"stop_ids": [], "distances_m": []}, {"stop_ids": [], "times_s": []}
+        )
+    ), patch.object(
         generate, "load_pois", return_value=[]
     ), patch.object(generate, "set_poi_zones"), patch.object(
         generate, "passes_filters", return_value=True
-    ), patch.object(generate, "_generate_single_data_impl", return_value=req), patch.object(
-        generate, "select_scheduled_bus_stops", return_value=selection
+    ), patch.object(generate, "generate_candidates", return_value={"0": req}), patch.object(
+        generate, "select_bus_stops_by_combined_time", return_value=selection
     ):
         pool = generate.generate(cfg, Path("unused"), Path("unused"))
     saved = pool["requests"]["0"]
@@ -358,6 +367,38 @@ def test_generate_with_busline_saves_stop_points():
     assert saved["destination_drive_point"] == [49.6, 6.2]
     assert saved["boarding_stop_point"] == [stops[0]["lat"], stops[0]["lon"]]
     assert saved["alighting_stop_point"] == [stops[1]["lat"], stops[1]["lon"]]
+
+
+def test_stop_matrices_are_cached_when_present():
+    with TemporaryDirectory() as directory:
+        graph = nx.MultiDiGraph()
+        graph.add_node(1, x=6.1, y=49.5)
+        graph.add_node(2, x=6.11, y=49.51)
+        graph.add_edge(1, 2, length=1000, maxspeed="50")
+        businfo = {
+            "stops": [
+                {"stop_id": "A", "stop_lat": 49.5, "stop_lon": 6.1},
+                {"stop_id": "B", "stop_lat": 49.51, "stop_lon": 6.11},
+            ],
+            "patterns": [{"stop_ids": ["A", "B"]}],
+        }
+        route_dir = Path(directory)
+        first = generate.get_or_create_stop_matrices(graph, businfo, [], route_dir)
+        assert busline_path("distance_matrix", route_dir).is_file()
+        assert busline_path("time_matrix", route_dir).is_file()
+        with patch.object(generate, "build_stop_matrices",
+                          side_effect=AssertionError("recalculated cached matrices")):
+            second = generate.get_or_create_stop_matrices(graph, businfo, [], route_dir)
+        assert second == first
+        distance_path = busline_path("distance_matrix", route_dir)
+        stale_distance = json.loads(distance_path.read_text(encoding="utf-8"))
+        stale_distance["schema_version"] = 1
+        write_json(distance_path, stale_distance)
+        with patch.object(generate, "build_stop_matrices",
+                          wraps=generate.build_stop_matrices) as rebuild:
+            refreshed = generate.get_or_create_stop_matrices(graph, businfo, [], route_dir)
+        rebuild.assert_called_once()
+        assert refreshed == first
 
 
 def test_demand_time_window():

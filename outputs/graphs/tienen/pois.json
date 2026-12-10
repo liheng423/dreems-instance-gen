@@ -121,15 +121,6 @@
       "lon": 4.941211
     },
     {
-      "osm_id": 1301700010,
-      "name": "Josiane",
-      "tags": {
-        "shop": "convenience"
-      },
-      "lat": 50.7894546,
-      "lon": 4.9609349
-    },
-    {
       "osm_id": 1303444178,
       "name": "De Groene",
       "tags": {
@@ -231,15 +222,6 @@
       "lon": 4.9424393
     },
     {
-      "osm_id": 1713247753,
-      "name": "Wijkkantoor Kortenaken",
-      "tags": {
-        "amenity": "police"
-      },
-      "lat": 50.9086626,
-      "lon": 5.0606506
-    },
-    {
       "osm_id": 1804015671,
       "name": null,
       "tags": {
@@ -269,6 +251,15 @@
       "lon": 4.9078495
     },
     {
+      "osm_id": 1872409911,
+      "name": null,
+      "tags": {
+        "historic": "monument"
+      },
+      "lat": 50.8768035,
+      "lon": 4.9231607
+    },
+    {
       "osm_id": 1872672472,
       "name": "Sacramentstoren",
       "tags": {
@@ -276,6 +267,15 @@
       },
       "lat": 50.873478,
       "lon": 4.9723784
+    },
+    {
+      "osm_id": 1877615029,
+      "name": "GSL computers",
+      "tags": {
+        "shop": "hifi"
+      },
+      "lat": 50.8749853,
+      "lon": 4.9210645
     },
     {
       "osm_id": 1925504624,
@@ -345,36 +345,6 @@
       "lon": 4.9977462
     },
     {
-      "osm_id": 2128987758,
-      "name": null,
-      "tags": {
-        "amenity": "place_of_worship",
-        "historic": "wayside_shrine"
-      },
-      "lat": 50.7957276,
-      "lon": 4.9829939
-    },
-    {
-      "osm_id": 2129088546,
-      "name": "Salvator Mundi, Sint-Salvatorbron",
-      "tags": {
-        "amenity": "place_of_worship",
-        "historic": "wayside_shrine"
-      },
-      "lat": 50.7952369,
-      "lon": 4.9811015
-    },
-    {
-      "osm_id": 2129088760,
-      "name": null,
-      "tags": {
-        "amenity": "place_of_worship",
-        "historic": "wayside_shrine"
-      },
-      "lat": 50.7959675,
-      "lon": 4.9790838
-    },
-    {
       "osm_id": 2153419067,
       "name": null,
       "tags": {
@@ -402,6 +372,15 @@
       },
       "lat": 50.8620203,
       "lon": 4.9321902
+    },
+    {
+      "osm_id": 2498686450,
+      "name": null,
+      "tags": {
+        "amenity": "pharmacy"
+      },
+      "lat": 50.8967407,
+      "lon": 4.9268434
     },
     {
       "osm_id": 2643994193,
@@ -458,15 +437,6 @@
       },
       "lat": 50.9162651,
       "lon": 5.0029112
-    },
-    {
-      "osm_id": 3765797771,
-      "name": null,
-      "tags": {
-        "tourism": "picnic_site"
-      },
-      "lat": 50.8066686,
-      "lon": 4.987769
     },
     {
       "osm_id": 4427891223,
@@ -587,15 +557,6 @@
       },
       "lat": 50.8913211,
       "lon": 4.9655052
-    },
-    {
-      "osm_id": 5769139234,
-      "name": null,
-      "tags": {
-        "amenity": "post_office"
-      },
-      "lat": 50.9088585,
-      "lon": 5.061257
     },
     {
       "osm_id": 5806795501,
@@ -758,15 +719,6 @@
       },
       "lat": 50.9443431,
       "lon": 4.972474
-    },
-    {
-      "osm_id": 7924937153,
-      "name": "Fruitful Stillness",
-      "tags": {
-        "tourism": "artwork"
-      },
-      "lat": 50.9230926,
-      "lon": 4.93643
     },
     {
       "osm_id": 7932359851,
@@ -1371,6 +1323,15 @@
       "lon": 4.9459476
     },
     {
+      "osm_id": 9858712663,
+      "name": null,
+      "tags": {
+        "leisure": "playground"
+      },
+      "lat": 50.8767311,
+      "lon": 4.922854
+    },
+    {
       "osm_id": 9920667050,
       "name": "Living Stone",
       "tags": {
@@ -1765,15 +1726,6 @@
       "lon": 4.9928114
     },
     {
-      "osm_id": 10607987565,
-      "name": "Moto Center Mertens",
-      "tags": {
-        "shop": "motorcycle"
-      },
-      "lat": 50.9333957,
-      "lon": 4.9378045
-    },
-    {
       "osm_id": 10608906778,
       "name": "PVW Interiors",
       "tags": {
@@ -1907,88 +1859,6 @@
       },
       "lat": 50.839353,
       "lon": 5.0223051
-    },
-    {
-      "osm_id": 10945814769,
-      "name": "Apotheek Grauwels Kortenaken",
-      "tags": {
-        "amenity": "pharmacy",
-        "healthcare": "pharmacy"
-      },
-      "lat": 50.9083302,
-      "lon": 5.059671
-    },
-    {
-      "osm_id": 10945814770,
-      "name": "Trigo Verzekeringen Kortenaken",
-      "tags": {
-        "office": "insurance"
-      },
-      "lat": 50.9080882,
-      "lon": 5.0595983
-    },
-    {
-      "osm_id": 10945814771,
-      "name": "Geschenken Denruyter",
-      "tags": {
-        "shop": "gift"
-      },
-      "lat": 50.9078617,
-      "lon": 5.0595327
-    },
-    {
-      "osm_id": 10945814797,
-      "name": "De boulevard II",
-      "tags": {
-        "amenity": "restaurant"
-      },
-      "lat": 50.9090124,
-      "lon": 5.0595621
-    },
-    {
-      "osm_id": 10945977532,
-      "name": "KBC",
-      "tags": {
-        "amenity": "bank"
-      },
-      "lat": 50.9093836,
-      "lon": 5.0591464
-    },
-    {
-      "osm_id": 10945977564,
-      "name": "Pizzeria Da Santino",
-      "tags": {
-        "amenity": "restaurant"
-      },
-      "lat": 50.9101081,
-      "lon": 5.0577271
-    },
-    {
-      "osm_id": 10948699253,
-      "name": "Café Oud Cortenaeken",
-      "tags": {
-        "amenity": "pub"
-      },
-      "lat": 50.9095516,
-      "lon": 5.0579134
-    },
-    {
-      "osm_id": 10948699254,
-      "name": "Keurslagerij Nijns",
-      "tags": {
-        "shop": "butcher"
-      },
-      "lat": 50.9094811,
-      "lon": 5.0581205
-    },
-    {
-      "osm_id": 10948699266,
-      "name": "Bakkerij Vanderlinden",
-      "tags": {
-        "shop": "bakery"
-      },
-      "lat": 50.9092779,
-      "lon": 5.0586748
     },
     {
       "osm_id": 10955919918,
@@ -2172,15 +2042,6 @@
       "lon": 4.9565057
     },
     {
-      "osm_id": 12057935042,
-      "name": "Speelbos",
-      "tags": {
-        "leisure": "playground"
-      },
-      "lat": 50.9157444,
-      "lon": 5.0488642
-    },
-    {
       "osm_id": 12083473275,
       "name": "De Luchtballon",
       "tags": {
@@ -2262,15 +2123,6 @@
       "lon": 4.9374922
     },
     {
-      "osm_id": 12556315325,
-      "name": "BKO Kieke-Boe",
-      "tags": {
-        "amenity": "kindergarten"
-      },
-      "lat": 50.9085227,
-      "lon": 5.060391
-    },
-    {
       "osm_id": 12556417174,
       "name": "Matterne",
       "tags": {
@@ -2278,15 +2130,6 @@
       },
       "lat": 50.9424484,
       "lon": 4.9672183
-    },
-    {
-      "osm_id": 12585014958,
-      "name": "Pieraerts NV",
-      "tags": {
-        "shop": "agrarian"
-      },
-      "lat": 50.9029847,
-      "lon": 5.0561954
     },
     {
       "osm_id": 12656688826,
@@ -2334,15 +2177,6 @@
       "lon": 4.9943309
     },
     {
-      "osm_id": 12760614335,
-      "name": "Kijkpunt rolstoelgebruikers Paardenprocessie",
-      "tags": {
-        "tourism": "viewpoint"
-      },
-      "lat": 50.7970479,
-      "lon": 4.9822613
-    },
-    {
       "osm_id": 12834643443,
       "name": "Ferm Kinderopvang",
       "tags": {
@@ -2361,15 +2195,6 @@
       "lon": 4.9409173
     },
     {
-      "osm_id": 12836353503,
-      "name": "'t Prieeltje",
-      "tags": {
-        "amenity": "social_facility"
-      },
-      "lat": 50.7968459,
-      "lon": 4.9823826
-    },
-    {
       "osm_id": 13013465221,
       "name": "Jumbo",
       "tags": {
@@ -2386,15 +2211,6 @@
       },
       "lat": 50.8075377,
       "lon": 4.9340304
-    },
-    {
-      "osm_id": 13255843446,
-      "name": null,
-      "tags": {
-        "amenity": "place_of_worship"
-      },
-      "lat": 50.9052259,
-      "lon": 5.0756983
     },
     {
       "osm_id": 13299998302,
@@ -3216,46 +3032,6 @@
       "lon": 4.97021733874593
     },
     {
-      "osm_id": 110543287,
-      "name": "Pro Visagie",
-      "tags": {
-        "building": "yes",
-        "shop": "beauty"
-      },
-      "lat": 50.797105900000005,
-      "lon": 4.977449820542949
-    },
-    {
-      "osm_id": 110546121,
-      "name": "Stap voor stap",
-      "tags": {
-        "amenity": "school",
-        "building": "yes"
-      },
-      "lat": 50.7959478,
-      "lon": 4.983040236491361
-    },
-    {
-      "osm_id": 110546141,
-      "name": "Goddelijke Zaligmakerkerk",
-      "tags": {
-        "amenity": "place_of_worship",
-        "building": "church"
-      },
-      "lat": 50.794401050000005,
-      "lon": 4.981566218047681
-    },
-    {
-      "osm_id": 110554625,
-      "name": "De Korenbloem",
-      "tags": {
-        "amenity": "pub",
-        "building": "yes"
-      },
-      "lat": 50.794316050000006,
-      "lon": 4.982928330601775
-    },
-    {
       "osm_id": 110641738,
       "name": null,
       "tags": {
@@ -3498,26 +3274,6 @@
       "lon": 4.910622929309754
     },
     {
-      "osm_id": 154324279,
-      "name": "Garage Mues BVBA",
-      "tags": {
-        "building": "commercial",
-        "shop": "car_repair"
-      },
-      "lat": 50.81819095,
-      "lon": 4.904375299586276
-    },
-    {
-      "osm_id": 154726352,
-      "name": "La Belle Cuisine",
-      "tags": {
-        "building": "yes",
-        "shop": "kitchen"
-      },
-      "lat": 50.8183293,
-      "lon": 4.9040361859923305
-    },
-    {
       "osm_id": 156426145,
       "name": "Plan B",
       "tags": {
@@ -3526,87 +3282,6 @@
       },
       "lat": 50.807209549999996,
       "lon": 4.947170227806788
-    },
-    {
-      "osm_id": 159211945,
-      "name": "GC Den Hoek",
-      "tags": {
-        "amenity": "community_centre",
-        "building": "yes"
-      },
-      "lat": 50.907570899999996,
-      "lon": 5.058853811939252
-    },
-    {
-      "osm_id": 159226128,
-      "name": "Academie ART",
-      "tags": {
-        "amenity": "college",
-        "building": "yes"
-      },
-      "lat": 50.9087524,
-      "lon": 5.060478423763204
-    },
-    {
-      "osm_id": 159226137,
-      "name": "Café-IJssalon Luna",
-      "tags": {
-        "amenity": "pub",
-        "building": "yes"
-      },
-      "lat": 50.90919045,
-      "lon": 5.059896366325074
-    },
-    {
-      "osm_id": 159226163,
-      "name": "Gemeentehuis Kortenaken",
-      "tags": {
-        "amenity": "townhall",
-        "building": "yes"
-      },
-      "lat": 50.908516649999996,
-      "lon": 5.061005550961545
-    },
-    {
-      "osm_id": 159226164,
-      "name": "Sint-Amorkerk",
-      "tags": {
-        "amenity": "place_of_worship",
-        "building": "church",
-        "historic": "yes"
-      },
-      "lat": 50.90966565,
-      "lon": 5.057319769310829
-    },
-    {
-      "osm_id": 159226179,
-      "name": "Carrefour Market",
-      "tags": {
-        "building": "yes",
-        "shop": "convenience"
-      },
-      "lat": 50.90996405,
-      "lon": 5.0583284846299605
-    },
-    {
-      "osm_id": 160118229,
-      "name": "Kasteel Vroenhoven",
-      "tags": {
-        "building": "yes",
-        "historic": "castle"
-      },
-      "lat": 50.903474,
-      "lon": 5.063447833567731
-    },
-    {
-      "osm_id": 160118248,
-      "name": "Arnauts",
-      "tags": {
-        "building": "yes",
-        "shop": "gas"
-      },
-      "lat": 50.9104376,
-      "lon": 5.05601440184841
     },
     {
       "osm_id": 160966920,
@@ -3919,14 +3594,34 @@
       "lon": 4.91340892100364
     },
     {
-      "osm_id": 172704141,
-      "name": null,
+      "osm_id": 176657424,
+      "name": "Sint-Andreaskerk",
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "church"
+      },
+      "lat": 50.87736315,
+      "lon": 4.923312616382057
+    },
+    {
+      "osm_id": 176662853,
+      "name": "Parochiezaal Attenrode",
       "tags": {
         "amenity": "community_centre",
         "building": "yes"
       },
-      "lat": 50.90750545,
-      "lon": 5.057099602939877
+      "lat": 50.876883649999996,
+      "lon": 4.922557129206723
+    },
+    {
+      "osm_id": 176663661,
+      "name": "Kasteel de l'Escaille",
+      "tags": {
+        "building": "castle",
+        "historic": "castle"
+      },
+      "lat": 50.87489615,
+      "lon": 4.925928787095756
     },
     {
       "osm_id": 176663848,
@@ -3949,6 +3644,25 @@
       "lon": 4.956611064197772
     },
     {
+      "osm_id": 176724751,
+      "name": "Boer Maarten",
+      "tags": {
+        "building": "retail",
+        "shop": "farm"
+      },
+      "lat": 50.870774100000006,
+      "lon": 4.9157853182786235
+    },
+    {
+      "osm_id": 176724758,
+      "name": "Kapel Onze Lieve Vrouw Hulp der Christenen",
+      "tags": {
+        "amenity": "place_of_worship"
+      },
+      "lat": 50.870362,
+      "lon": 4.915508900000001
+    },
+    {
       "osm_id": 176758797,
       "name": "Kapel van Onze-Lieve-Vrouw van de Heinkensberg",
       "tags": {
@@ -3957,6 +3671,17 @@
       },
       "lat": 50.8648315,
       "lon": 4.930231418510985
+    },
+    {
+      "osm_id": 176761965,
+      "name": "Kapel de l'Escaille",
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "chapel",
+        "historic": "yes"
+      },
+      "lat": 50.87543355,
+      "lon": 4.926159893711181
     },
     {
       "osm_id": 176778241,
@@ -3999,6 +3724,16 @@
       "lon": 4.972595891666668
     },
     {
+      "osm_id": 176798757,
+      "name": "Bakkerij Tiolants",
+      "tags": {
+        "building": "yes",
+        "shop": "bakery"
+      },
+      "lat": 50.8767645,
+      "lon": 4.925747449506478
+    },
+    {
       "osm_id": 177096945,
       "name": "United Arsenal Oplinter",
       "tags": {
@@ -4006,6 +3741,15 @@
       },
       "lat": 50.832570700000005,
       "lon": 4.984915384524976
+    },
+    {
+      "osm_id": 177315272,
+      "name": null,
+      "tags": {
+        "leisure": "pitch"
+      },
+      "lat": 50.866793,
+      "lon": 4.9133383999999936
     },
     {
       "osm_id": 186435064,
@@ -4017,13 +3761,14 @@
       "lon": 4.922311255935755
     },
     {
-      "osm_id": 189871456,
-      "name": "Campus Ten Haghedorne",
+      "osm_id": 188866680,
+      "name": "Kasteel van Oorbeek",
       "tags": {
-        "amenity": "social_facility"
+        "building": "yes",
+        "historic": "castle"
       },
-      "lat": 50.8003918,
-      "lon": 4.986633886749338
+      "lat": 50.80296315,
+      "lon": 4.904859520929019
     },
     {
       "osm_id": 191538260,
@@ -4088,43 +3833,6 @@
       "lon": 4.934488581352072
     },
     {
-      "osm_id": 202948482,
-      "name": "Kasteel van Storms",
-      "tags": {
-        "building": "castle",
-        "historic": "castle"
-      },
-      "lat": 50.7987047,
-      "lon": 4.98575042076473
-    },
-    {
-      "osm_id": 202948491,
-      "name": "Stap voor stap",
-      "tags": {
-        "amenity": "school"
-      },
-      "lat": 50.7963568,
-      "lon": 4.983454722256109
-    },
-    {
-      "osm_id": 202954445,
-      "name": "Maures",
-      "tags": {
-        "amenity": "restaurant"
-      },
-      "lat": 50.793977749999996,
-      "lon": 4.983362404661895
-    },
-    {
-      "osm_id": 202954448,
-      "name": "Korenbloem",
-      "tags": {
-        "amenity": "community_centre"
-      },
-      "lat": 50.79442675,
-      "lon": 4.982996755166055
-    },
-    {
       "osm_id": 203125881,
       "name": null,
       "tags": {
@@ -4132,15 +3840,6 @@
       },
       "lat": 50.835378649999996,
       "lon": 4.908304956508507
-    },
-    {
-      "osm_id": 203125882,
-      "name": null,
-      "tags": {
-        "leisure": "swimming_pool"
-      },
-      "lat": 50.83553985,
-      "lon": 4.905753814127511
     },
     {
       "osm_id": 203910891,
@@ -4221,16 +3920,6 @@
       "lon": 4.92781111633388
     },
     {
-      "osm_id": 209398964,
-      "name": "Garage Mues BVBA",
-      "tags": {
-        "building": "yes",
-        "shop": "car_repair"
-      },
-      "lat": 50.8184075,
-      "lon": 4.904754496728664
-    },
-    {
       "osm_id": 209621492,
       "name": "Brezan autoonderdelen",
       "tags": {
@@ -4259,15 +3948,6 @@
       },
       "lat": 50.81652135,
       "lon": 4.907082527692075
-    },
-    {
-      "osm_id": 209621517,
-      "name": null,
-      "tags": {
-        "leisure": "swimming_pool"
-      },
-      "lat": 50.81596955,
-      "lon": 4.90523064352072
     },
     {
       "osm_id": 210939179,
@@ -4439,36 +4119,6 @@
       "lon": 4.911425386529123
     },
     {
-      "osm_id": 213887604,
-      "name": "Bakkerij Ben",
-      "tags": {
-        "building": "yes",
-        "shop": "bakery"
-      },
-      "lat": 50.79378415,
-      "lon": 4.981469179136151
-    },
-    {
-      "osm_id": 213887614,
-      "name": "Schoonheidssalon Relax",
-      "tags": {
-        "building": "yes",
-        "shop": "beauty"
-      },
-      "lat": 50.7931307,
-      "lon": 4.980858878335374
-    },
-    {
-      "osm_id": 213888722,
-      "name": "Vanweddingen K",
-      "tags": {
-        "building": "yes",
-        "shop": "beauty"
-      },
-      "lat": 50.7916597,
-      "lon": 4.982858499999997
-    },
-    {
       "osm_id": 218870853,
       "name": "Houtem Centrum",
       "tags": {
@@ -4575,16 +4225,6 @@
       },
       "lat": 50.8449953,
       "lon": 5.047936241762112
-    },
-    {
-      "osm_id": 232863496,
-      "name": "Willy Vastiau",
-      "tags": {
-        "building": "yes",
-        "shop": "furniture"
-      },
-      "lat": 50.797399150000004,
-      "lon": 4.9873278603818445
     },
     {
       "osm_id": 239208560,
@@ -4841,6 +4481,15 @@
       "lon": 4.953288120322691
     },
     {
+      "osm_id": 242081487,
+      "name": null,
+      "tags": {
+        "leisure": "pitch"
+      },
+      "lat": 50.87682665,
+      "lon": 4.929940537720837
+    },
+    {
       "osm_id": 242199100,
       "name": "Sint-Amanduskerk",
       "tags": {
@@ -5027,15 +4676,6 @@
       "lon": 5.005193682634426
     },
     {
-      "osm_id": 243676560,
-      "name": null,
-      "tags": {
-        "leisure": "pitch"
-      },
-      "lat": 50.92040335,
-      "lon": 5.055122854145573
-    },
-    {
       "osm_id": 243763043,
       "name": "Sint-Germanuskerk",
       "tags": {
@@ -5128,15 +4768,6 @@
       },
       "lat": 50.842942550000004,
       "lon": 5.052770133212899
-    },
-    {
-      "osm_id": 245081200,
-      "name": "Basisschool 'De Trip Trap'",
-      "tags": {
-        "amenity": "school"
-      },
-      "lat": 50.90774735,
-      "lon": 5.060248880860634
     },
     {
       "osm_id": 245209366,
@@ -5484,16 +5115,6 @@
       },
       "lat": 50.8054164,
       "lon": 4.942588493031753
-    },
-    {
-      "osm_id": 270161167,
-      "name": "Holsbeek R",
-      "tags": {
-        "amenity": "pharmacy",
-        "building": "yes"
-      },
-      "lat": 50.7951884,
-      "lon": 4.983879880626241
     },
     {
       "osm_id": 274341053,
@@ -7769,15 +7390,6 @@
       "lon": 4.938471324022618
     },
     {
-      "osm_id": 326239419,
-      "name": null,
-      "tags": {
-        "building": "office"
-      },
-      "lat": 50.797726049999994,
-      "lon": 4.979668870272684
-    },
-    {
       "osm_id": 326256761,
       "name": "Si Belle Si Beau",
       "tags": {
@@ -8303,65 +7915,6 @@
       "lon": 4.955604937106365
     },
     {
-      "osm_id": 401153785,
-      "name": "De Cleynen Bempt",
-      "tags": {
-        "amenity": "community_centre",
-        "building": "yes"
-      },
-      "lat": 50.8018922,
-      "lon": 4.9870396950064695
-    },
-    {
-      "osm_id": 401153787,
-      "name": "paviljoen 1",
-      "tags": {
-        "amenity": "social_facility",
-        "building": "yes"
-      },
-      "lat": 50.79935295,
-      "lon": 4.985190772541861
-    },
-    {
-      "osm_id": 401153788,
-      "name": "paviljoen 2",
-      "tags": {
-        "amenity": "social_facility",
-        "building": "yes"
-      },
-      "lat": 50.800625,
-      "lon": 4.986538482480579
-    },
-    {
-      "osm_id": 401153789,
-      "name": "paviljoen 3",
-      "tags": {
-        "amenity": "social_facility",
-        "building": "yes"
-      },
-      "lat": 50.80119285,
-      "lon": 4.988118360151724
-    },
-    {
-      "osm_id": 405802267,
-      "name": null,
-      "tags": {
-        "building": "yes",
-        "office": "foundation"
-      },
-      "lat": 50.799938499999996,
-      "lon": 4.986401703259826
-    },
-    {
-      "osm_id": 439842017,
-      "name": "Pastorijtuin",
-      "tags": {
-        "leisure": "playground"
-      },
-      "lat": 50.795400900000004,
-      "lon": 4.982657034261559
-    },
-    {
       "osm_id": 462913838,
       "name": "Crossing Vissenaken",
       "tags": {
@@ -8406,15 +7959,6 @@
       },
       "lat": 50.8448019,
       "lon": 4.955512449426033
-    },
-    {
-      "osm_id": 463206235,
-      "name": null,
-      "tags": {
-        "leisure": "sports_centre"
-      },
-      "lat": 50.79464835,
-      "lon": 4.986190176772423
     },
     {
       "osm_id": 465171128,
@@ -8531,15 +8075,6 @@
       },
       "lat": 50.8452,
       "lon": 5.041026075445529
-    },
-    {
-      "osm_id": 492863259,
-      "name": "Voorwaarts Hakendover",
-      "tags": {
-        "leisure": "pitch"
-      },
-      "lat": 50.7948442,
-      "lon": 4.985871206034815
     },
     {
       "osm_id": 493174121,
@@ -8754,16 +8289,6 @@
       },
       "lat": 50.8510337,
       "lon": 5.049405887682777
-    },
-    {
-      "osm_id": 608743871,
-      "name": "Bibliotheek Kortenaken",
-      "tags": {
-        "amenity": "library",
-        "building": "yes"
-      },
-      "lat": 50.911384999999996,
-      "lon": 5.04891959382477
     },
     {
       "osm_id": 608743877,
@@ -9105,6 +8630,15 @@
       "lon": 5.0364736396975625
     },
     {
+      "osm_id": 849346518,
+      "name": null,
+      "tags": {
+        "building": "commercial"
+      },
+      "lat": 50.93128365,
+      "lon": 5.034485638795418
+    },
+    {
       "osm_id": 849346537,
       "name": null,
       "tags": {
@@ -9130,6 +8664,15 @@
       },
       "lat": 50.93160955,
       "lon": 5.03297801071349
+    },
+    {
+      "osm_id": 849534679,
+      "name": "De Reis",
+      "tags": {
+        "historic": "monument"
+      },
+      "lat": 50.894588299999995,
+      "lon": 4.928528500000006
     },
     {
       "osm_id": 860473909,
@@ -9304,6 +8847,15 @@
       },
       "lat": 50.86284575,
       "lon": 5.000802013970757
+    },
+    {
+      "osm_id": 958512893,
+      "name": "Heerlinter",
+      "tags": {
+        "amenity": "cafe"
+      },
+      "lat": 50.833780649999994,
+      "lon": 5.027228964700952
     },
     {
       "osm_id": 975106210,
@@ -9800,33 +9352,6 @@
       "lon": 5.0398630697083355
     },
     {
-      "osm_id": 1065172581,
-      "name": "WZC Dellebron",
-      "tags": {
-        "amenity": "social_facility"
-      },
-      "lat": 50.90993195,
-      "lon": 5.068511545319574
-    },
-    {
-      "osm_id": 1074881093,
-      "name": null,
-      "tags": {
-        "leisure": "park"
-      },
-      "lat": 50.90842455,
-      "lon": 5.06875639289308
-    },
-    {
-      "osm_id": 1074881094,
-      "name": null,
-      "tags": {
-        "leisure": "playground"
-      },
-      "lat": 50.908412850000005,
-      "lon": 5.068775429483283
-    },
-    {
       "osm_id": 1122677834,
       "name": null,
       "tags": {
@@ -9900,16 +9425,6 @@
       },
       "lat": 50.89374625,
       "lon": 5.014302377291607
-    },
-    {
-      "osm_id": 1144045339,
-      "name": "Lichtweelde",
-      "tags": {
-        "building": "yes",
-        "shop": "lighting"
-      },
-      "lat": 50.934580600000004,
-      "lon": 4.942012345563768
     },
     {
       "osm_id": 1144945080,
@@ -10292,15 +9807,6 @@
       "lon": 4.923093703741122
     },
     {
-      "osm_id": 1178260318,
-      "name": "Basisschool 'De Trip Trap'",
-      "tags": {
-        "amenity": "school"
-      },
-      "lat": 50.907284450000006,
-      "lon": 5.0610133090273965
-    },
-    {
       "osm_id": 1179943784,
       "name": null,
       "tags": {
@@ -10336,6 +9842,15 @@
       },
       "lat": 50.892826299999996,
       "lon": 4.9673602841089926
+    },
+    {
+      "osm_id": 1184596599,
+      "name": null,
+      "tags": {
+        "leisure": "swimming_pool"
+      },
+      "lat": 50.87872485,
+      "lon": 4.916874501889692
     },
     {
       "osm_id": 1184969476,
@@ -10592,16 +10107,6 @@
       },
       "lat": 50.827230650000004,
       "lon": 4.958194996428583
-    },
-    {
-      "osm_id": 1222013259,
-      "name": "WP Agrosystems",
-      "tags": {
-        "building": "yes",
-        "shop": "agrarian"
-      },
-      "lat": 50.9130373,
-      "lon": 5.0422468706342
     },
     {
       "osm_id": 1222952330,
@@ -10886,16 +10391,6 @@
       "lon": 4.976543114911966
     },
     {
-      "osm_id": 1271671938,
-      "name": "Ontmoetingscentrum OC XIII HAKENDOVER",
-      "tags": {
-        "amenity": "community_centre",
-        "building": "yes"
-      },
-      "lat": 50.794606349999995,
-      "lon": 4.9866536385466596
-    },
-    {
       "osm_id": 1300963779,
       "name": "De Houten Reus",
       "tags": {
@@ -10903,6 +10398,16 @@
       },
       "lat": 50.8373008,
       "lon": 5.037654805130911
+    },
+    {
+      "osm_id": 1301618542,
+      "name": null,
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "chapel"
+      },
+      "lat": 50.88201705,
+      "lon": 4.922639149999997
     },
     {
       "osm_id": 1301823741,
@@ -10951,16 +10456,6 @@
       },
       "lat": 50.910712000000004,
       "lon": 4.951926637401572
-    },
-    {
-      "osm_id": 1356653120,
-      "name": "GC ‘t Dorp",
-      "tags": {
-        "amenity": "community_centre",
-        "building": "yes"
-      },
-      "lat": 50.90857895,
-      "lon": 5.0604071565870985
     },
     {
       "osm_id": 1374812415,
@@ -11074,25 +10569,6 @@
       },
       "lat": 50.851039650000004,
       "lon": 4.956204967540497
-    },
-    {
-      "osm_id": 1444692894,
-      "name": null,
-      "tags": {
-        "leisure": "playground"
-      },
-      "lat": 50.908345499999996,
-      "lon": 5.0613951545223035
-    },
-    {
-      "osm_id": 1444706388,
-      "name": "Kapel O.L.V. van de Dellebron",
-      "tags": {
-        "amenity": "place_of_worship",
-        "building": "chapel"
-      },
-      "lat": 50.91346315,
-      "lon": 5.0762657946699274
     },
     {
       "osm_id": 1453669456,

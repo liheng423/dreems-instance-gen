@@ -121,8 +121,6 @@ def crawl_pois_geofabrik(service, tags, country="belgium"):
     ]
 
 def graph_from_geofabrik(operation, country, kind):
-    import osmnx as ox
-    from pyrosm import OSM
     minx, miny, maxx, maxy = operation.bounds
 
     edges = gpd.read_parquet(
@@ -147,39 +145,17 @@ def graph_from_geofabrik(operation, country, kind):
     )
     used_nodes = set(edges["u"]) | set(edges["v"])
     nodes = nodes[nodes["id"].isin(used_nodes)].copy()
-
-    # OSMnx requires node id as index
-    nodes = nodes.set_index("id")
-    edges["key"] = edges["id"]
-    edges["u"] = edges["u"].astype("int64")
-    edges["v"] = edges["v"].astype("int64")
-    edges["key"] = edges["id"].astype("int64")
-    edges = edges.set_index(["u", "v", "key"])
-    edges["osmid"] = edges["id"]
-    
-
-    
-    edge_attrs = tomllib.loads(MAPS_CFG_PATH.read_text(encoding="utf-8"))["graph_attributes"]["edge"]
-    node_attrs = tomllib.loads(MAPS_CFG_PATH.read_text(encoding="utf-8"))["graph_attributes"]["node"]
-
-    nodes = nodes[[c for c in node_attrs if c in nodes.columns]].copy()
-    edges = edges[[c for c in edge_attrs if c in edges.columns]].copy()
-
-    edges["oneway"] = edges["oneway"].replace({
-        "yes": True,
-        "-1": True,
-        "no": False,
-    })
-    for col in edges.columns:
-        edges[col] = edges[col].replace(
-            {"yes": True, "no": False}
-        )
-    for col in nodes.columns:
-        nodes[col] = nodes[col].replace(
-            {"yes": True, "no": False}
-        )
-
-    return ox.graph_from_gdfs(nodes, edges)
+    network_type = {"drive": "driving", "walk": "walking"}[kind]
+    return OSM.to_graph(
+        nodes,
+        edges,
+        graph_type="networkx",
+        direction="oneway",
+        network_type=network_type,
+        retain_all=True,
+        osmnx_compatible=True,
+        simplify=False,
+    )
 
 def recrawl_pois(out_dir):
     """Replace only the POIs for an existing saved service area."""
