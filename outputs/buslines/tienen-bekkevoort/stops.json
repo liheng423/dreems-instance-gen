@@ -1,0 +1,240 @@
+[
+  {
+    "name": "Stop_301594",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.97365,
+    "lat": 50.87422
+  },
+  {
+    "name": "Stop_302569",
+    "type": "location",
+    "class": "optional",
+    "lon": 5.00133,
+    "lat": 50.85223
+  },
+  {
+    "name": "Stop_302571",
+    "type": "location",
+    "class": "optional",
+    "lon": 5.00647,
+    "lat": 50.85506
+  },
+  {
+    "name": "Stop_302573",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.99609,
+    "lat": 50.86093
+  },
+  {
+    "name": "Stop_302575",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.99736,
+    "lat": 50.84932
+  },
+  {
+    "name": "Stop_302577",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.98601,
+    "lat": 50.86775
+  },
+  {
+    "name": "Stop_302579",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.99987,
+    "lat": 50.85828
+  },
+  {
+    "name": "Stop_302585",
+    "type": "location",
+    "class": "optional",
+    "lon": 5.00723,
+    "lat": 50.89069
+  },
+  {
+    "name": "Stop_302589",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.99527,
+    "lat": 50.88473
+  },
+  {
+    "name": "Stop_302596",
+    "type": "location",
+    "class": "optional",
+    "lon": 5.01793,
+    "lat": 50.89488
+  },
+  {
+    "name": "Stop_302603",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.98366,
+    "lat": 50.88026
+  },
+  {
+    "name": "Stop_302664",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.99067,
+    "lat": 50.91668
+  },
+  {
+    "name": "Stop_302669",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.98289,
+    "lat": 50.91943
+  },
+  {
+    "name": "Stop_302676",
+    "type": "location",
+    "class": "optional",
+    "lon": 5.01406,
+    "lat": 50.90976
+  },
+  {
+    "name": "Stop_305130",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.95687,
+    "lat": 50.82861
+  },
+  {
+    "name": "Stop_305136",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.95299,
+    "lat": 50.82704
+  },
+  {
+    "name": "Stop_305138",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.97369,
+    "lat": 50.84294
+  },
+  {
+    "name": "Stop_305140",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.96311,
+    "lat": 50.83955
+  },
+  {
+    "name": "Stop_305142",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.95909,
+    "lat": 50.83388
+  },
+  {
+    "name": "Stop_305149",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.92928,
+    "lat": 50.80935
+  },
+  {
+    "name": "Stop_305151",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.93639,
+    "lat": 50.81053
+  },
+  {
+    "name": "Stop_305169",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.92985,
+    "lat": 50.81238
+  },
+  {
+    "name": "Stop_305176",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.93283,
+    "lat": 50.81263
+  },
+  {
+    "name": "Stop_305178",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.92562,
+    "lat": 50.81107
+  },
+  {
+    "name": "Stop_305181",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.94065,
+    "lat": 50.81241
+  },
+  {
+    "name": "Stop_305191",
+    "type": "location",
+    "class": "mandatory",
+    "lon": 4.92539,
+    "lat": 50.80868
+  },
+  {
+    "name": "Stop_305208",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.93915,
+    "lat": 50.81092
+  },
+  {
+    "name": "Stop_308060",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.977928,
+    "lat": 50.939532
+  },
+  {
+    "name": "Stop_308297",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.97594,
+    "lat": 50.9434
+  },
+  {
+    "name": "Stop_310627",
+    "type": "location",
+    "class": "optional",
+    "lon": 5.00428,
+    "lat": 50.91396
+  },
+  {
+    "name": "Stop_310835",
+    "type": "location",
+    "class": "mandatory",
+    "lon": 4.97629,
+    "lat": 50.94507
+  },
+  {
+    "name": "Stop_352674",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.985647,
+    "lat": 50.918516
+  },
+  {
+    "name": "Stop_355205",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.945084,
+    "lat": 50.818258
+  },
+  {
+    "name": "Stop_370098",
+    "type": "location",
+    "class": "optional",
+    "lon": 4.939492,
+    "lat": 50.815516
+  }
+]

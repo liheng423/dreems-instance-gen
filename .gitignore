@@ -11,3 +11,7 @@ outputs/*
 !outputs/buslines/
 !outputs/requests/
 src/.deprecrated_demand_gen
+geofabrik_downloads/extracted_networks/*
+geofabrik_downloads/osm_files/*
+!geofabrik_downloads/osm_files/.gitkeep
+!geofabrik_downloads/extracted_networks/.gitkeep

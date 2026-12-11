@@ -38,4 +38,18 @@ assert.match(elements.get('req-details').textContent, /Estimated walk:/);
 vm.runInContext('show_req(Object.values(dar.requests)[0], false)', context);
 assert.match(elements.get('req-details').textContent, /Node \d+.*Node \d+/s);
 assert.doesNotMatch(elements.get('req-details').textContent, /Estimated walk:/);
+const scheduled_sfbs_request = Object.values(sfbs.requests).find((req) =>
+  typeof req.boarding_stop_id === 'string' && typeof req.alighting_stop_id === 'string');
+assert.ok(scheduled_sfbs_request);
+const unscheduled_request = Object.fromEntries(Object.entries(scheduled_sfbs_request)
+  .filter(([field]) => !field.startsWith('boarding_') && !field.startsWith('alighting_')));
+const unscheduled_requests = { [unscheduled_request.reqid]: unscheduled_request };
+const unscheduled = { 'num_data:': Object.keys(unscheduled_requests).length,
+  requests: unscheduled_requests };
+context.unscheduled = unscheduled;
+context.unscheduled_request = unscheduled_request;
+assert.equal(vm.runInContext('read_reqs(unscheduled).length', context), unscheduled['num_data:']);
+assert.equal(vm.runInContext('is_sfbs(unscheduled.requests[unscheduled_request.reqid])', context), true);
+vm.runInContext('show_req(unscheduled_request, false)', context);
+assert.match(elements.get('req-details').textContent, /Passenger pickup → Passenger dropoff/);
 console.log('DAR and SFBS endpoint checks passed.');

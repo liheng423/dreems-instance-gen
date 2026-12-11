@@ -10,9 +10,10 @@ from unittest.mock import patch
 
 import networkx as nx
 import osmnx as ox
+import geopandas as gpd
 import pandas as pd
 from requests.exceptions import ConnectionError as RequestConnectionError, ReadTimeout
-from shapely.geometry import Point, shape
+from shapely.geometry import LineString, Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.output_adapters import graph_path
@@ -23,6 +24,32 @@ SCRIPT = Path(__file__).resolve().parents[1] / "src/crawler/service_area/define_
 spec = importlib.util.spec_from_file_location("define_service_area", SCRIPT)
 service_area = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(service_area)
+
+
+def test_geofabrik_uses_pyrosm_graph_builder():
+    operation = shape({"type": "Polygon", "coordinates": [[
+        [0, 0], [1, 0], [1, 1], [0, 1], [0, 0]
+    ]]})
+    edges = gpd.GeoDataFrame([{
+        "id": 1, "u": 1, "v": 2, "oneway": None,
+        "geometry": LineString([(0.1, 0.1), (0.2, 0.2)]),
+    }], geometry="geometry", crs="epsg:4326")
+    nodes = gpd.GeoDataFrame([
+        {"id": 1, "x": 0.1, "y": 0.1, "geometry": Point(0.1, 0.1)},
+        {"id": 2, "x": 0.2, "y": 0.2, "geometry": Point(0.2, 0.2)},
+    ], geometry="geometry", crs="epsg:4326")
+    graph = nx.MultiDiGraph()
+    with patch.object(service_area.gpd, "read_parquet", side_effect=[edges, nodes]), patch.object(
+        service_area.OSM, "to_graph", return_value=graph
+    ) as build_graph:
+        result = service_area.graph_from_geofabrik(operation, "belgium", "drive")
+
+    assert result is graph
+    build_graph.assert_called_once()
+    assert build_graph.call_args.kwargs == {
+        "graph_type": "networkx", "direction": "oneway", "network_type": "driving",
+        "retain_all": True, "osmnx_compatible": True, "simplify": False,
+    }
 
 
 def sample_pois():

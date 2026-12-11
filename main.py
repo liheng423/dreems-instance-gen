@@ -12,6 +12,7 @@ import webbrowser
 
 ROOT = Path(__file__).resolve().parent
 COMMANDS = {
+    "extract_geofabrik": ROOT /"src/geofabrik/extract_geofabrik.py",
     "select-area": ROOT / "src/crawler/service_area/define_service_area.py",
     "select-locations": ROOT / "src/locations/select_locations.py",
     "recrawl-pois": ROOT / "src/crawler/service_area/define_service_area.py",
@@ -50,8 +51,11 @@ def main():
     """Dispatch a project command with the current Python environment."""
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    geofabrik = commands.add_parser("extract-geofabrik")
+    geofabrik.add_argument("--country")
     area = commands.add_parser("select-area")
     area.add_argument("map")
+    area.add_argument("--country-geofabrik")
     area.add_argument("--busline")
     locations = commands.add_parser("select-locations", help="Choose locations on an existing driving graph")
     locations.add_argument("map")
@@ -78,10 +82,18 @@ def main():
     if args.command == "visualize":
         serve_visualizer()
         return
+    if args.command == "extract-geofabrik":
+        step_args = []
+        if args.country:
+            step_args.extend(["--country",args.country])
+        subprocess.run([sys.executable,str(COMMANDS["extract_geofabrik"]),*step_args],check=True)
+        return
     step_args = ["--map", args.map]
     if args.command == "recrawl-pois":
         step_args.append("--recrawl-pois")
-    elif args.command in ("select-area", "select-locations") and args.busline:
+    if args.command in ("select-area") and args.country_geofabrik:
+        step_args.extend(["--country-geofabrik",args.country_geofabrik])
+    if args.command in ("select-area", "select-locations") and args.busline:
         step_args.extend(["--busline", args.busline])
     subprocess.run([sys.executable, str(COMMANDS[args.command]), *step_args], check=True)
 

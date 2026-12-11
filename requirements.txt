@@ -6,4 +6,6 @@ osmnx>=2,<3
 pandas
 scikit-learn
 shapely
+pyrosm # analysis of .osm.pbf files
+igraph
 reqreate==0.1.1

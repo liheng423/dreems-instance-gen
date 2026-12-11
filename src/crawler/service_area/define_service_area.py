@@ -17,6 +17,9 @@ import sys
 import tomllib
 import traceback
 import webbrowser
+import geopandas as gpd
+
+from pyrosm import OSM
 
 from requests.exceptions import RequestException
 
@@ -29,6 +32,7 @@ from src.reqreate.utils.graph_utils import GraphNodeIndex
 
 PAGE_PATH = Path(__file__).with_name("service_area.html")
 MAPS_CFG_PATH = ROOT / "src/reqreate/maps/map_config.toml"
+CACHE_DIR = ROOT / "geofabrik_downloads/extracted_networks"
 OVERPASS_URLS = (
     "https://overpass-api.de/api",
     "https://overpass.private.coffee/api",
@@ -81,6 +85,76 @@ def crawl_pois(service, tags):
         raise ValueError("No OSM POIs in the service area")
     return pois
 
+def crawl_pois_geofabrik(service, tags, country="belgium"):
+    minx, miny, maxx, maxy = service.bounds
+    pois_gdf = gpd.read_parquet(
+        CACHE_DIR / f"{country}_pois.parquet",
+        filters=[
+            ("bbox_xmax", ">=", minx),
+            ("bbox_xmin", "<=", maxx),
+            ("bbox_ymax", ">=", miny),
+            ("bbox_ymin", "<=", maxy),
+        ]
+    )
+
+    if pois_gdf.empty:
+        raise ValueError("No OSM POIs in the service area")
+
+    return [
+        {
+            "osm_id": int(row["id"]),
+            "name": row["name"] if isinstance(row.get("name"), str) else None,
+            "tags": {
+                tag: row[tag]
+                for tag in tags
+                if tag in row.index and isinstance(row.get(tag), str)
+            },
+            "lat": point.y,
+            "lon": point.x,
+        }
+        for (_, row), point in zip(
+            pois_gdf.iterrows(),
+            pois_gdf.geometry.representative_point()
+        )
+        if service.contains(point)
+    ]
+
+def graph_from_geofabrik(operation, country, kind):
+    minx, miny, maxx, maxy = operation.bounds
+
+    edges = gpd.read_parquet(
+        CACHE_DIR / f"{country}_{kind}_edges.parquet",
+        filters=[
+            ("bbox_xmax", ">=", minx),
+            ("bbox_xmin", "<=", maxx),
+            ("bbox_ymax", ">=", miny),
+            ("bbox_ymin", "<=", maxy),
+        ]
+    )
+    edges = edges[edges.geometry.within(operation)].copy()
+    eminx, eminy, emaxx, emaxy = edges.total_bounds
+    nodes = gpd.read_parquet(
+        CACHE_DIR / f"{country}_{kind}_nodes.parquet",
+        filters=[
+            ("x", ">=", eminx-0.0001),
+            ("x", "<=", emaxx+0.0001),
+            ("y", ">=", eminy-0.0001),
+            ("y", "<=", emaxy+0.0001),
+        ]
+    )
+    used_nodes = set(edges["u"]) | set(edges["v"])
+    nodes = nodes[nodes["id"].isin(used_nodes)].copy()
+    network_type = {"drive": "driving", "walk": "walking"}[kind]
+    return OSM.to_graph(
+        nodes,
+        edges,
+        graph_type="networkx",
+        direction="oneway",
+        network_type=network_type,
+        retain_all=True,
+        osmnx_compatible=True,
+        simplify=False,
+    )
 
 def recrawl_pois(out_dir):
     """Replace only the POIs for an existing saved service area."""
@@ -98,7 +172,7 @@ def recrawl_pois(out_dir):
     write_json(graph_path("pois", out_dir), {"features": crawl_pois(service, tags)})
 
 
-def save_area(geometry, out_dir, service_geometry=None):
+def save_area(geometry, out_dir, service_geometry=None,country_geofabrik=None):
     """Download roads for the operation area and POIs for its service area."""
     from shapely.geometry import mapping
 
@@ -110,24 +184,37 @@ def save_area(geometry, out_dir, service_geometry=None):
 
     map_config = tomllib.loads(MAPS_CFG_PATH.read_text(encoding="utf-8"))
     tags = map_config["poi_tags"]
-    # OSMnx appends /interpreter to these API base URLs.
-    for overpass_url in OVERPASS_URLS:
-        ox.settings.overpass_url = overpass_url
-        try:
-            graphs = {kind: ox.graph_from_polygon(operation, network_type=kind, retain_all=True)
-                      for kind in ("drive", "walk")}
-            break
-        except (RequestException, InsufficientResponseError, ResponseStatusCodeError) as error:
-            if overpass_url == OVERPASS_URLS[-1]:
-                raise
-            print(f"Overpass request failed at {overpass_url}: {error}; trying another server", flush=True)
-    pois = crawl_pois(service, tags)
-    write_area(mapping(service), graphs, out_dir)
-    write_json(graph_path("pois", out_dir), {"features": pois})
-    locations = map_config["locations"]
-    save_depot(graphs["drive"], out_dir,
-               locations.get("depots", {}).get(out_dir.name, locations["depot"]))
-    return out_dir
+    if country_geofabrik is None:
+        # OSMnx appends /interpreter to these API base URLs.
+        for overpass_url in OVERPASS_URLS:
+            ox.settings.overpass_url = overpass_url
+            try:
+                graphs = {kind: ox.graph_from_polygon(operation, network_type=kind, retain_all=True)
+                        for kind in ("drive", "walk")}
+                break
+            except (RequestException, InsufficientResponseError, ResponseStatusCodeError) as error:
+                if overpass_url == OVERPASS_URLS[-1]:
+                    raise
+                print(f"Overpass request failed at {overpass_url}: {error}; trying another server", flush=True)
+        pois = crawl_pois(service, tags)
+        write_area(mapping(service), graphs, out_dir)
+        write_json(graph_path("pois", out_dir), {"features": pois})
+        locations = map_config["locations"]
+        save_depot(graphs["drive"], out_dir,locations.get("depots", {}).get(out_dir.name, locations["depot"]))
+        return out_dir
+    else:
+        print("Extracting road graphs and POIs from Geofabrik OSM extract...")
+        graphs = {kind: graph_from_geofabrik(operation,country_geofabrik,kind,) for kind in ("drive", "walk")}
+        print(f"Extracted road graphs for {len(graphs)} network types.")
+        pois = crawl_pois_geofabrik(service, tags, country=country_geofabrik)
+
+        write_area(mapping(service), graphs, out_dir)
+        write_json(graph_path("pois", out_dir), {"features": pois})
+
+        locations=map_config["locations"]
+        save_depot(graphs["drive"], out_dir,locations.get("depots", {}).get(out_dir.name, locations["depot"]))
+
+        return out_dir
 
 
 def save_depot(graph, out_dir, depot):
@@ -160,6 +247,7 @@ class Handler(BaseHTTPRequestHandler):
 
     map_name = ""
     busline_name = None
+    country_geofabrik = None
 
     def do_GET(self):
         page = render_page(self.map_name, self.busline_name)
@@ -177,7 +265,7 @@ class Handler(BaseHTTPRequestHandler):
                 validate_areas(operation, service)
                 message, status = "Area is valid", 200
             elif self.path == "/save":
-                out_dir = save_area(operation, graph_dir(self.map_name), service)
+                out_dir = save_area(operation, graph_dir(self.map_name),service,country_geofabrik=self.country_geofabrik)
                 message, status = f"Saved service area, operation-area road graphs, POIs, and depot to {out_dir}", 200
             else:
                 message, status = "Unknown endpoint", 404
@@ -196,9 +284,12 @@ def main():
     """Open the local map and keep serving until interrupted."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--map", required=True)
+    parser.add_argument("--country-geofabrik")
     parser.add_argument("--busline")
     parser.add_argument("--recrawl-pois", action="store_true")
     args = parser.parse_args()
+
+    
     if args.recrawl_pois:
         if Path(args.map).name != args.map or args.map in (".", ".."):
             parser.error("Map must be a graph directory name")
@@ -216,6 +307,7 @@ def main():
         return
     Handler.map_name = args.map
     Handler.busline_name = args.busline
+    Handler.country_geofabrik = args.country_geofabrik
     try:
         import osmnx
     except ModuleNotFoundError as error:

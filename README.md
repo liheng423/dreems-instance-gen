@@ -19,7 +19,7 @@ DREEMS-InstanceGenerator generates synthetic passenger requests for Semi-Flex Bu
 | 4. Generate requests | `python main.py generate-demand {DAR,SFBS} --map MAP [--busline ROUTE]` | `outputs/requests/<task>_MAP_<number>/` |
 | 5. Inspect results | `python main.py visualize` or `python visualize_requests.py ...` | `visualizations/` |
 
-Bundled maps: `Esch`, `550` (Luxembourg route 550 corridor), and `leuven`. Bundled bus routes: `550 `and `605` (Luxembourg) and `delijn-2-out` (Leuven).
+Bundled maps: `Esch`, `550` (Luxembourg route 550 corridor), `leuven`, and `tienen`. Bundled bus routes: `550` and `605` (Luxembourg), `delijn-2-out` (Leuven), and `tienen-bekkevoort`.
 
 ## Installation
 
@@ -56,6 +56,15 @@ If something goes wrong:
 
 
 ## Usage
+### 0. (Optional) Prepare networks from a Geofabrik PBF
+
+Place a Geofabrik `.osm.pbf` file in `geofabrik_downloads/osm_files/`, then extract its driving network, walking network, and POIs into a local Parquet cache:
+
+```bash
+python main.py extract-geofabrik --country belgium
+```
+
+The country value is the filename prefix: for `belgium-latest.osm.pbf`, use `belgium`. The cache is written to `geofabrik_downloads/extracted_networks/`; this step does not create a saved map under `outputs/graphs/`. Run extraction again when replacing the PBF or changing the configured POI tags.
 
 ### 1. Create a map
 
@@ -63,7 +72,17 @@ If something goes wrong:
 python main.py select-area myarea
 ```
 
-In the browser, draw the **operation area**; its road networks will be downloaded. The **service area**, where POIs and request endpoints are placed, initially matches the operation area; shrink it if requests should cover a smaller region. Click **Save**, wait for the download to finish, then stop the selector with Ctrl+C. Add `--busline ROUTE` to display an imported route's stops while drawing.
+In the browser, draw the **operation area**; its road networks will be downloaded. The **service area**, where POIs and request endpoints are placed, initially matches the operation area; shrink it if requests should cover a smaller region. Click **Save**, wait for the download to finish, then stop the selector with Ctrl+C.
+
+Add `--busline ROUTE` to display an imported route's stops while drawing.
+
+By default, the selector downloads road graphs from OSM and POIs from Overpass. To build the map from the local cache prepared in step 0, pass `--country-geofabrik COUNTRY`, using the same filename prefix:
+
+```bash
+python main.py select-area myarea --country-geofabrik belgium
+```
+
+This uses the cached driving and walking networks and POIs for the selected operation and service areas, avoiding live Overpass requests.
 
 > [!NOTE]
 > The depot may lie outside the service area, so the operation area is larger to ensure the fleet can always reach and leave the depot.
@@ -228,11 +247,14 @@ The filters are defined in [filters.py](src/reqreate/filters/filters.py) and app
 | `request_has_positive_travel_time` | Both | `direct_travel_time` is 0. |
 | `request_within_walking_distance` | SFBS | The origin or destination has no stop within `max_walking_distance_m` on the walking graph. |
 | `request_not_walk_dominated` | SFBS | Walking directly from origin to destination is no longer than walking to and from the nearest stops combined. |
-| `request_has_feasible_scheduled_bus` | SFBS | No scheduled trip lets the passenger walk to a boarding stop after `earliest_departure`, ride, and walk from the alighting stop by `latest_arrival`. Walking time is distance / `walking_speed_mps`. |
+| `request_has_min_bus_coverage` | SFBS | The selected route's driving distance is less than `min_bus_coverage` times the direct driving distance. The default threshold is `0.7`. |
+| `request_has_feasible_scheduled_bus` | SFBS | No scheduled trip lets the passenger walk to a boarding stop after `earliest_departure`, ride, and walk from the alighting stop by `latest_arrival`. Walking time is distance / `walking_speed_mps`. Disabled by default; enable it under `[sfbs.enabled]` when requests must match the imported timetable. |
 
-To turn a filter off, set it to `false` under `[dar.enabled]` or `[sfbs.enabled]` in [filters.toml](src/reqreate/filters/filters.toml); a filter left out stays on. Turning off `request_has_min_driving_distance` or `request_has_positive_travel_time` also stops REQreate from resampling such trips. The time limits always apply. For SFBS, a kept request with no feasible stop pair (possible when the walking or timetable filter is off) has no boarding or alighting stop fields.
+To turn a filter off, set it to `false` under `[dar.enabled]` or `[sfbs.enabled]` in [filters.toml](src/reqreate/filters/filters.toml); a filter left out stays on. Turning off `request_has_min_driving_distance` or `request_has_positive_travel_time` also stops REQreate from resampling such trips. The time limits always apply. If `request_has_min_bus_coverage` is disabled, a request can be kept without a route pair; when accessible stops exist, the output uses the nearest-stop pair as a fallback.
 
-Because of the time limits, requests with long trips that start close to `simulation.end` are always rejected. For SFBS, the kept stop pair is the one with the least total walking, then the earliest arrival.
+For SFBS, accessible stop pairs are restricted to forward pairs present in the imported route patterns. The selected pair minimizes total walking time plus estimated bus driving time. The driving distance and time between stops are cached in `distance_matrix.json` and `time_matrix.json` under `outputs/buslines/<route>/`; the matrices are rebuilt when missing or stale. The enabled `request_has_min_bus_coverage` filter also requires the selected route distance to cover at least 70% of the request's direct driving distance by default. Scheduled departure/arrival feasibility is a separate filter and is off by default.
+
+Because of the time limits, requests with long trips that start close to `simulation.end` are always rejected.
 
 ### Definitions: Types of Time
 

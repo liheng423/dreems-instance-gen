@@ -19,6 +19,7 @@ request_has_positive_travel_time = true
 [sfbs]
 max_walking_distance_m = 1500
 walking_speed_mps = 1.4
+min_bus_coverage = 0.7
 
 # REQreate also uses this parameter to retry short trips during sampling.
 [[sfbs.parameters]]
@@ -34,4 +35,6 @@ request_has_min_driving_distance = true
 request_has_positive_travel_time = true
 request_within_walking_distance = true
 request_not_walk_dominated = true
-request_has_feasible_scheduled_bus = true
+request_has_min_bus_coverage = true
+# Enable only when demand should match the imported timetable.
+request_has_feasible_scheduled_bus = false

@@ -3,16 +3,19 @@
 import json
 import math
 from functools import lru_cache
+from time import perf_counter
 
 import networkx as nx
 import numpy as np
 import osmnx as ox
 import pandas as pd
 from shapely.geometry import Point, shape
+from shapely.ops import nearest_points, transform
+from pyproj import Geod, Transformer
 from REQreate.network_class import Network
 
 from utils.walking_distance import WalkingDistance
-
+GEOD = Geod(ellps="WGS84")
 
 class AreaNetwork(Network):
     """Route sampled OSM nodes directly on the saved directed drive graph."""
@@ -30,9 +33,25 @@ class AreaNetwork(Network):
             point = Point(rng.uniform(min_lon, max_lon), rng.uniform(min_lat, max_lat))
             if polygon.contains(point):
                 return point
-
+    def radius_intersects_polygon(self, lon, lat, polygon, radius_m):
+        """
+        Fast check: can a circle of radius radius_m around (lon, lat)
+        possibly intersect the polygon?
+        """
+        # quick distance rejection
+        # maximum distance occurs on the boundary, usually at a vertex
+        max_dist = 0.0
+        for x, y in polygon.exterior.coords:
+            _, _, dist = GEOD.inv(lon, lat, x, y)
+            max_dist = max(max_dist, dist)
+        if (max_dist < radius_m):
+            return False
+        return True
     def _get_random_coord_radius(self, lat, lon, radius, polygon, seed_coord):
         """Sample at a radius in metres inside the polygon, or return (-1, -1)."""
+        # Check if the circle of radius intersects the polygon before sampling
+        if not self.radius_intersects_polygon(lon, lat, polygon, radius):
+            return Point(-1, -1)
         rng = np.random.default_rng(seed_coord)
         radius_km = float(np.asarray(radius).item()) / 1000
         start, span = self.radial_direction

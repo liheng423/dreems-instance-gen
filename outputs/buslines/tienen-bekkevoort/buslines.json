@@ -1,0 +1,1310 @@
+{
+  "schema_version": 1,
+  "source": {
+    "producer": "De Lijn",
+    "dataset": "GTFS Schedule",
+    "license": "",
+    "source_url": "https://gtfs.flatturtle.cloud/delijn/delijn-gtfs_2026-10-28.zip",
+    "archive_name": "delijn-gtfs_2026-10-28.zip",
+    "archive_sha256": "26aec960f1b1a81ddaf51c88e3dba8e18b023b25178f74474bad2c6dd448ca23",
+    "feed_service_range": [
+      "20261028",
+      "20261231"
+    ],
+    "agency_timezone": "Europe/Brussels"
+  },
+  "service_date": "2026-10-29",
+  "route": {
+    "route_id": "36471",
+    "route_short_name": "647",
+    "route_long_name": "Tienen - Hoeleden - Waanrode - Bekkevoort",
+    "route_type": "3"
+  },
+  "operating_hours": {
+    "start_seconds": 56340,
+    "end_seconds": 62760,
+    "start_minute": 939,
+    "end_minute": 1046
+  },
+  "active_service_ids": [
+    "250"
+  ],
+  "service_calendar": {
+    "selected_date": "2026-10-29",
+    "active_service_ids": [
+      "250"
+    ],
+    "weekly_rules": [],
+    "date_exceptions": [
+      {
+        "service_id": "222",
+        "date": "20261014",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261015",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261016",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261019",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261020",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "222",
+        "date": "20261021",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261022",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261023",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261026",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261027",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "222",
+        "date": "20261028",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261029",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "250",
+        "date": "20261030",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "873",
+        "date": "20261109",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "874",
+        "date": "20261109",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "873",
+        "date": "20261110",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "875",
+        "date": "20261110",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261112",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261113",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261116",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261117",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "1038",
+        "date": "20261118",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261119",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261120",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261123",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261124",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "1038",
+        "date": "20261125",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261126",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261127",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261130",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261201",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "1038",
+        "date": "20261202",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261203",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261204",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261207",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261208",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "1038",
+        "date": "20261209",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261210",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261211",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261214",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "911",
+        "date": "20261215",
+        "exception_type": "1"
+      },
+      {
+        "service_id": "1038",
+        "date": "20261216",
+        "exception_type": "1"
+      }
+    ]
+  },
+  "stops": [
+    {
+      "stop_id": "301594",
+      "stop_name": "Glabbeek-Zuurbemde Zuurbemde Dorp",
+      "stop_lat": 50.87422,
+      "stop_lon": 4.97365,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302569",
+      "stop_name": "Hoeleden Helstraat",
+      "stop_lat": 50.85223,
+      "stop_lon": 5.00133,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302571",
+      "stop_name": "Hoeleden Helstraat Kapel",
+      "stop_lat": 50.85506,
+      "stop_lon": 5.00647,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302573",
+      "stop_name": "Hoeleden Herrebeken",
+      "stop_lat": 50.86093,
+      "stop_lon": 4.99609,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302575",
+      "stop_name": "Hoeleden Stok Kabien",
+      "stop_lat": 50.84932,
+      "stop_lon": 4.99736,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302577",
+      "stop_name": "Hoeleden Kerk",
+      "stop_lat": 50.86775,
+      "stop_lon": 4.98601,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302579",
+      "stop_name": "Hoeleden Schoenmaker",
+      "stop_lat": 50.85828,
+      "stop_lon": 4.99987,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302585",
+      "stop_name": "Kersbeek-Miskom Terbeck",
+      "stop_lat": 50.89069,
+      "stop_lon": 5.00723,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302589",
+      "stop_name": "Kersbeek-Miskom Kersbeek Dorp",
+      "stop_lat": 50.88473,
+      "stop_lon": 4.99527,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302596",
+      "stop_name": "Kersbeek-Miskom Kazemelkstraat",
+      "stop_lat": 50.89488,
+      "stop_lon": 5.01793,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302603",
+      "stop_name": "Kersbeek-Miskom Molen",
+      "stop_lat": 50.88026,
+      "stop_lon": 4.98366,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302664",
+      "stop_name": "Waanrode Boterberg",
+      "stop_lat": 50.91668,
+      "stop_lon": 4.99067,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302669",
+      "stop_name": "Waanrode Grote Weg",
+      "stop_lat": 50.91943,
+      "stop_lon": 4.98289,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "302676",
+      "stop_name": "Waanrode Borgelke",
+      "stop_lat": 50.90976,
+      "stop_lon": 5.01406,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305130",
+      "stop_name": "Sint-Margriete-Houtem Dorp",
+      "stop_lat": 50.82861,
+      "stop_lon": 4.95687,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305136",
+      "stop_name": "Sint-Margriete-Houtem Ketelweg",
+      "stop_lat": 50.82704,
+      "stop_lon": 4.95299,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305138",
+      "stop_name": "Sint-Margriete-Houtem Schaffelenberg",
+      "stop_lat": 50.84294,
+      "stop_lon": 4.97369,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305140",
+      "stop_name": "Sint-Margriete-Houtem Veeweidestraat",
+      "stop_lat": 50.83955,
+      "stop_lon": 4.96311,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305142",
+      "stop_name": "Sint-Margriete-Houtem Weg naar Bunsbeek",
+      "stop_lat": 50.83388,
+      "stop_lon": 4.95909,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305149",
+      "stop_name": "Tienen Vierde Lansierslaan",
+      "stop_lat": 50.80935,
+      "stop_lon": 4.92928,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "1"
+    },
+    {
+      "stop_id": "305151",
+      "stop_name": "Tienen Atheneum",
+      "stop_lat": 50.81053,
+      "stop_lon": 4.93639,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305169",
+      "stop_name": "Tienen Kerk Heilig Hart",
+      "stop_lat": 50.81238,
+      "stop_lon": 4.92985,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "1"
+    },
+    {
+      "stop_id": "305176",
+      "stop_name": "Tienen Kabbeeksepoort",
+      "stop_lat": 50.81263,
+      "stop_lon": 4.93283,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "1"
+    },
+    {
+      "stop_id": "305178",
+      "stop_name": "Tienen Leuvenselaan",
+      "stop_lat": 50.81107,
+      "stop_lon": 4.92562,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305181",
+      "stop_name": "Tienen Kabbeekvest",
+      "stop_lat": 50.81241,
+      "stop_lon": 4.94065,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "1"
+    },
+    {
+      "stop_id": "305191",
+      "stop_name": "Tienen Station perron 9",
+      "stop_lat": 50.80868,
+      "stop_lon": 4.92539,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "305208",
+      "stop_name": "Tienen Waaibergstraat",
+      "stop_lat": 50.81092,
+      "stop_lon": 4.93915,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "308060",
+      "stop_name": "Bekkevoort Keulenbos",
+      "stop_lat": 50.939532,
+      "stop_lon": 4.977928,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "308297",
+      "stop_name": "Bekkevoort Gemeentehuis",
+      "stop_lat": 50.9434,
+      "stop_lon": 4.97594,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "310627",
+      "stop_name": "Waanrode Sporthal",
+      "stop_lat": 50.91396,
+      "stop_lon": 5.00428,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "310835",
+      "stop_name": "Bekkevoort Centrum",
+      "stop_lat": 50.94507,
+      "stop_lon": 4.97629,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "1"
+    },
+    {
+      "stop_id": "352674",
+      "stop_name": "Waanrode Halenseweg",
+      "stop_lat": 50.918516,
+      "stop_lon": 4.985647,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "355205",
+      "stop_name": "Tienen Het Rond Punt",
+      "stop_lat": 50.818258,
+      "stop_lon": 4.945084,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    },
+    {
+      "stop_id": "370098",
+      "stop_name": "Tienen Campus Sint-Jan",
+      "stop_lat": 50.815516,
+      "stop_lon": 4.939492,
+      "parent_station": "",
+      "location_type": "",
+      "wheelchair_boarding": "0"
+    }
+  ],
+  "patterns": [
+    {
+      "pattern_id": "1-00",
+      "direction_id": "1",
+      "label": "Tienen Station perron 9 -> Bekkevoort Centrum",
+      "stop_ids": [
+        "305191",
+        "305149",
+        "305178",
+        "305169",
+        "305176",
+        "305181",
+        "305208",
+        "305151",
+        "370098",
+        "355205",
+        "305136",
+        "305130",
+        "305142",
+        "305140",
+        "305138",
+        "302575",
+        "302569",
+        "302571",
+        "302579",
+        "302573",
+        "302577",
+        "301594",
+        "302603",
+        "302589",
+        "302585",
+        "302596",
+        "302676",
+        "310627",
+        "302664",
+        "352674",
+        "302669",
+        "308060",
+        "308297",
+        "310835"
+      ],
+      "terminal_stop_ids": [
+        "305191",
+        "310835"
+      ],
+      "service_period": {
+        "first_departure_seconds": 56340,
+        "last_arrival_seconds": 62760
+      },
+      "trips": [
+        {
+          "trip_id": "3647_8_44_1LV3060-11_3275-0667tie2871_12104_6172c8cc3133aff2e1d7a60f5de7e589b873a537de0054eb71f992c44bbb9db9",
+          "service_id": "250",
+          "direction_id": "1",
+          "trip_headsign": "Bekkevoort Centrum",
+          "shape_id": "364744",
+          "stop_times": [
+            {
+              "stop_sequence": 1,
+              "stop_id": "305191",
+              "arrival_time": "15:39:00",
+              "departure_time": "15:39:00",
+              "departure_seconds": 56340,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 2,
+              "stop_id": "305149",
+              "arrival_time": "15:40:00",
+              "departure_time": "15:40:00",
+              "departure_seconds": 56400,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 3,
+              "stop_id": "305178",
+              "arrival_time": "15:41:00",
+              "departure_time": "15:41:00",
+              "departure_seconds": 56460,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 4,
+              "stop_id": "305169",
+              "arrival_time": "15:41:00",
+              "departure_time": "15:41:00",
+              "departure_seconds": 56460,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 5,
+              "stop_id": "305176",
+              "arrival_time": "15:42:00",
+              "departure_time": "15:42:00",
+              "departure_seconds": 56520,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 6,
+              "stop_id": "305181",
+              "arrival_time": "15:43:00",
+              "departure_time": "15:43:00",
+              "departure_seconds": 56580,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 7,
+              "stop_id": "305208",
+              "arrival_time": "15:44:00",
+              "departure_time": "15:44:00",
+              "departure_seconds": 56640,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 8,
+              "stop_id": "305151",
+              "arrival_time": "15:45:00",
+              "departure_time": "15:45:00",
+              "departure_seconds": 56700,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 9,
+              "stop_id": "370098",
+              "arrival_time": "15:47:00",
+              "departure_time": "15:47:00",
+              "departure_seconds": 56820,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 10,
+              "stop_id": "355205",
+              "arrival_time": "15:48:00",
+              "departure_time": "15:48:00",
+              "departure_seconds": 56880,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 11,
+              "stop_id": "305136",
+              "arrival_time": "15:50:00",
+              "departure_time": "15:50:00",
+              "departure_seconds": 57000,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 12,
+              "stop_id": "305130",
+              "arrival_time": "15:51:00",
+              "departure_time": "15:51:00",
+              "departure_seconds": 57060,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 13,
+              "stop_id": "305142",
+              "arrival_time": "15:52:00",
+              "departure_time": "15:52:00",
+              "departure_seconds": 57120,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 14,
+              "stop_id": "305140",
+              "arrival_time": "15:54:00",
+              "departure_time": "15:54:00",
+              "departure_seconds": 57240,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 15,
+              "stop_id": "305138",
+              "arrival_time": "15:56:00",
+              "departure_time": "15:56:00",
+              "departure_seconds": 57360,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 16,
+              "stop_id": "302575",
+              "arrival_time": "16:00:00",
+              "departure_time": "16:00:00",
+              "departure_seconds": 57600,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 17,
+              "stop_id": "302569",
+              "arrival_time": "16:01:00",
+              "departure_time": "16:01:00",
+              "departure_seconds": 57660,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 18,
+              "stop_id": "302571",
+              "arrival_time": "16:02:00",
+              "departure_time": "16:02:00",
+              "departure_seconds": 57720,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 19,
+              "stop_id": "302579",
+              "arrival_time": "16:05:00",
+              "departure_time": "16:05:00",
+              "departure_seconds": 57900,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 20,
+              "stop_id": "302573",
+              "arrival_time": "16:07:00",
+              "departure_time": "16:07:00",
+              "departure_seconds": 58020,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 21,
+              "stop_id": "302577",
+              "arrival_time": "16:12:00",
+              "departure_time": "16:12:00",
+              "departure_seconds": 58320,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 22,
+              "stop_id": "301594",
+              "arrival_time": "16:14:00",
+              "departure_time": "16:14:00",
+              "departure_seconds": 58440,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 23,
+              "stop_id": "302603",
+              "arrival_time": "16:16:00",
+              "departure_time": "16:16:00",
+              "departure_seconds": 58560,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 24,
+              "stop_id": "302589",
+              "arrival_time": "16:17:00",
+              "departure_time": "16:17:00",
+              "departure_seconds": 58620,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 25,
+              "stop_id": "302585",
+              "arrival_time": "16:19:00",
+              "departure_time": "16:19:00",
+              "departure_seconds": 58740,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 26,
+              "stop_id": "302596",
+              "arrival_time": "16:21:00",
+              "departure_time": "16:21:00",
+              "departure_seconds": 58860,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 27,
+              "stop_id": "302676",
+              "arrival_time": "16:26:00",
+              "departure_time": "16:26:00",
+              "departure_seconds": 59160,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 28,
+              "stop_id": "310627",
+              "arrival_time": "16:28:00",
+              "departure_time": "16:28:00",
+              "departure_seconds": 59280,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 29,
+              "stop_id": "302664",
+              "arrival_time": "16:31:00",
+              "departure_time": "16:31:00",
+              "departure_seconds": 59460,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 30,
+              "stop_id": "352674",
+              "arrival_time": "16:32:00",
+              "departure_time": "16:32:00",
+              "departure_seconds": 59520,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 31,
+              "stop_id": "302669",
+              "arrival_time": "16:32:00",
+              "departure_time": "16:32:00",
+              "departure_seconds": 59520,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 32,
+              "stop_id": "308060",
+              "arrival_time": "16:35:00",
+              "departure_time": "16:35:00",
+              "departure_seconds": 59700,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 33,
+              "stop_id": "308297",
+              "arrival_time": "16:36:00",
+              "departure_time": "16:36:00",
+              "departure_seconds": 59760,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 34,
+              "stop_id": "310835",
+              "arrival_time": "16:36:00",
+              "departure_time": "16:36:00",
+              "departure_seconds": 59760,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            }
+          ]
+        },
+        {
+          "trip_id": "3647_12_44_1LV3060-11_3122-2685til1221_12104_bcf090964f7b0703ea67b8adc9496a22a7e91d69bb4810e2aa7004a3bf4f1b23",
+          "service_id": "250",
+          "direction_id": "1",
+          "trip_headsign": "Bekkevoort Centrum",
+          "shape_id": "364744",
+          "stop_times": [
+            {
+              "stop_sequence": 1,
+              "stop_id": "305191",
+              "arrival_time": "16:29:00",
+              "departure_time": "16:29:00",
+              "departure_seconds": 59340,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 2,
+              "stop_id": "305149",
+              "arrival_time": "16:30:00",
+              "departure_time": "16:30:00",
+              "departure_seconds": 59400,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 3,
+              "stop_id": "305178",
+              "arrival_time": "16:31:00",
+              "departure_time": "16:31:00",
+              "departure_seconds": 59460,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 4,
+              "stop_id": "305169",
+              "arrival_time": "16:31:00",
+              "departure_time": "16:31:00",
+              "departure_seconds": 59460,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 5,
+              "stop_id": "305176",
+              "arrival_time": "16:32:00",
+              "departure_time": "16:32:00",
+              "departure_seconds": 59520,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 6,
+              "stop_id": "305181",
+              "arrival_time": "16:33:00",
+              "departure_time": "16:33:00",
+              "departure_seconds": 59580,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 7,
+              "stop_id": "305208",
+              "arrival_time": "16:34:00",
+              "departure_time": "16:34:00",
+              "departure_seconds": 59640,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 8,
+              "stop_id": "305151",
+              "arrival_time": "16:35:00",
+              "departure_time": "16:35:00",
+              "departure_seconds": 59700,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 9,
+              "stop_id": "370098",
+              "arrival_time": "16:37:00",
+              "departure_time": "16:37:00",
+              "departure_seconds": 59820,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 10,
+              "stop_id": "355205",
+              "arrival_time": "16:38:00",
+              "departure_time": "16:38:00",
+              "departure_seconds": 59880,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 11,
+              "stop_id": "305136",
+              "arrival_time": "16:40:00",
+              "departure_time": "16:40:00",
+              "departure_seconds": 60000,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 12,
+              "stop_id": "305130",
+              "arrival_time": "16:41:00",
+              "departure_time": "16:41:00",
+              "departure_seconds": 60060,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 13,
+              "stop_id": "305142",
+              "arrival_time": "16:42:00",
+              "departure_time": "16:42:00",
+              "departure_seconds": 60120,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 14,
+              "stop_id": "305140",
+              "arrival_time": "16:44:00",
+              "departure_time": "16:44:00",
+              "departure_seconds": 60240,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 15,
+              "stop_id": "305138",
+              "arrival_time": "16:46:00",
+              "departure_time": "16:46:00",
+              "departure_seconds": 60360,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 16,
+              "stop_id": "302575",
+              "arrival_time": "16:50:00",
+              "departure_time": "16:50:00",
+              "departure_seconds": 60600,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 17,
+              "stop_id": "302569",
+              "arrival_time": "16:51:00",
+              "departure_time": "16:51:00",
+              "departure_seconds": 60660,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 18,
+              "stop_id": "302571",
+              "arrival_time": "16:52:00",
+              "departure_time": "16:52:00",
+              "departure_seconds": 60720,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 19,
+              "stop_id": "302579",
+              "arrival_time": "16:55:00",
+              "departure_time": "16:55:00",
+              "departure_seconds": 60900,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 20,
+              "stop_id": "302573",
+              "arrival_time": "16:57:00",
+              "departure_time": "16:57:00",
+              "departure_seconds": 61020,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 21,
+              "stop_id": "302577",
+              "arrival_time": "17:02:00",
+              "departure_time": "17:02:00",
+              "departure_seconds": 61320,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 22,
+              "stop_id": "301594",
+              "arrival_time": "17:04:00",
+              "departure_time": "17:04:00",
+              "departure_seconds": 61440,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 23,
+              "stop_id": "302603",
+              "arrival_time": "17:06:00",
+              "departure_time": "17:06:00",
+              "departure_seconds": 61560,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 24,
+              "stop_id": "302589",
+              "arrival_time": "17:07:00",
+              "departure_time": "17:07:00",
+              "departure_seconds": 61620,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 25,
+              "stop_id": "302585",
+              "arrival_time": "17:09:00",
+              "departure_time": "17:09:00",
+              "departure_seconds": 61740,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 26,
+              "stop_id": "302596",
+              "arrival_time": "17:11:00",
+              "departure_time": "17:11:00",
+              "departure_seconds": 61860,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 27,
+              "stop_id": "302676",
+              "arrival_time": "17:16:00",
+              "departure_time": "17:16:00",
+              "departure_seconds": 62160,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 28,
+              "stop_id": "310627",
+              "arrival_time": "17:18:00",
+              "departure_time": "17:18:00",
+              "departure_seconds": 62280,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 29,
+              "stop_id": "302664",
+              "arrival_time": "17:21:00",
+              "departure_time": "17:21:00",
+              "departure_seconds": 62460,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 30,
+              "stop_id": "352674",
+              "arrival_time": "17:22:00",
+              "departure_time": "17:22:00",
+              "departure_seconds": 62520,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 31,
+              "stop_id": "302669",
+              "arrival_time": "17:22:00",
+              "departure_time": "17:22:00",
+              "departure_seconds": 62520,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 32,
+              "stop_id": "308060",
+              "arrival_time": "17:25:00",
+              "departure_time": "17:25:00",
+              "departure_seconds": 62700,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 33,
+              "stop_id": "308297",
+              "arrival_time": "17:26:00",
+              "departure_time": "17:26:00",
+              "departure_seconds": 62760,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            },
+            {
+              "stop_sequence": 34,
+              "stop_id": "310835",
+              "arrival_time": "17:26:00",
+              "departure_time": "17:26:00",
+              "departure_seconds": 62760,
+              "pickup_type": "0",
+              "drop_off_type": "0",
+              "timepoint": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
