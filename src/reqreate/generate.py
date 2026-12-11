@@ -26,7 +26,6 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 from scipy.stats import norm, uniform
-from REQreate.passenger_requests import _generate_single_data_impl
 from src.reqreate.utils.graph_utils import GraphNodeIndex
 
 from maps.area_network import build_area_net
@@ -357,6 +356,7 @@ def generate_candidates_unprofiled(cfg, net):
     attempts = 0
     reqs = {}
 
+    # Use GraphNodeIndex to speed up nearest node lookups for both graphs and to avoid graph recomputation for each request
     walk_finder = GraphNodeIndex(net.G_walk)
     drive_finder = GraphNodeIndex(net.G_drive)
 

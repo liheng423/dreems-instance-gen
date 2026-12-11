@@ -24,7 +24,3 @@ depot = { "name" = "Depot Sales-Lentz Bascharage", "lat" = 49.568613, "lon" = 5.
 [locations.depots]
 "550" = { "name" = "Depot Emile Weber Bettembourg", "lat" = 49.502780, "lon" = 6.091030 }
 
-[graph_attributes]
-edge = ["osmid","highway","name","oneway","reversed","length","geometry","maxspeed","width","access","lanes","ref","service","junction","bridge","tunnel","street_count"]
-node = ["x","y","street_count","highway","geometry"]
-

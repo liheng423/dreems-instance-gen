@@ -1,12 +1,6 @@
 import json
 import math
-import matplotlib.pyplot as plt
-import networkx as nx
 import numpy as np
-import os
-import osmnx as ox
-import pandas as pd
-import pickle
 import random
 
 try:
@@ -32,9 +26,6 @@ from scipy.stats import powerlaw
 from scipy.stats import poisson
 from scipy.stats import uniform
 from scipy.stats import wald
-from multiprocessing import cpu_count
-import gc
-from datetime import datetime
 
 from REQreate.passenger_requests import eval_expression
 

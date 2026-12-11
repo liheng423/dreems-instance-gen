@@ -49,6 +49,7 @@ class AreaNetwork(Network):
         return True
     def _get_random_coord_radius(self, lat, lon, radius, polygon, seed_coord):
         """Sample at a radius in metres inside the polygon, or return (-1, -1)."""
+        # Check if the circle of radius intersects the polygon before sampling
         if not self.radius_intersects_polygon(lon, lat, polygon, radius):
             return Point(-1, -1)
         rng = np.random.default_rng(seed_coord)

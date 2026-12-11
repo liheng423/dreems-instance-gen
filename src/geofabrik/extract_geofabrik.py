@@ -6,7 +6,6 @@ from pyrosm import OSM
 ROOT = Path(__file__).resolve().parents[2]
 
 MAPS_CFG_PATH = ROOT / "src/reqreate/maps/map_config.toml"
-PAGE_PATH = ROOT / "src/crawler/service_area/service_area.html"
 
 def extract_geofabrik(country="belgium"):
     """

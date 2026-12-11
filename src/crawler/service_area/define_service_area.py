@@ -19,7 +19,6 @@ import traceback
 import webbrowser
 import geopandas as gpd
 
-from networkx import edges
 from pyrosm import OSM
 
 from requests.exceptions import RequestException
