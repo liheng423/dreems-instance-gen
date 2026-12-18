@@ -1,7 +1,7 @@
 task = "SFBS"
 map = "leuven"
 busline = "delijn-2-out"
-effective_seed = 42
+effective_seed = 44
 debug = false
 
 # src\reqreate\request_gen.toml
@@ -13,9 +13,9 @@ seed = 42
 retry_if_filtered = true
 
 [simulation]
-start = "08:00:00"
-end = "12:00:00"
-demand_start = "08:00:00"
+start = "15:30:00"
+end = "17:30:00"
+demand_start = "15:30:00"
 
 # See README.md for details on the definitions of the following parameters.
 # Dynamic order placement times follow a Poisson process over simulation.start..end.
@@ -64,14 +64,11 @@ depot = { "name" = "Depot Sales-Lentz Bascharage", "lat" = 49.568613, "lon" = 5.
 [locations.depots]
 "550" = { "name" = "Depot Emile Weber Bettembourg", "lat" = 49.502780, "lon" = 6.091030 }
 
-[graph_attributes]
-edge = ["osmid","highway","name","oneway","reversed","length","geometry","maxspeed","width","access","lanes","ref","service","junction","bridge","tunnel",]
-node = ["x","y","street_count","highway","geometry"]
-
 # src\reqreate\filters\filters.toml
 [sfbs]
 max_walking_distance_m = 1500
 walking_speed_mps = 1.4
+min_bus_coverage = 0.7
 
 # REQreate also uses this parameter to retry short trips during sampling.
 [[sfbs.parameters]]
@@ -87,7 +84,9 @@ request_has_min_driving_distance = true
 request_has_positive_travel_time = true
 request_within_walking_distance = true
 request_not_walk_dominated = true
-request_has_feasible_scheduled_bus = true
+request_has_min_bus_coverage = true
+# Enable only when demand should match the imported timetable.
+request_has_feasible_scheduled_bus = false
 
 # src\reqreate\operation\operation_profile.toml
 [sfbs.attribute]

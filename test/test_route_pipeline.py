@@ -383,20 +383,30 @@ def test_stop_matrices_are_cached_when_present():
             "patterns": [{"stop_ids": ["A", "B"]}],
         }
         route_dir = Path(directory)
-        first = generate.get_or_create_stop_matrices(graph, businfo, [], route_dir)
+        first = generate.get_or_create_stop_matrices(graph, businfo, [], route_dir, 10)
         assert busline_path("distance_matrix", route_dir).is_file()
         assert busline_path("time_matrix", route_dir).is_file()
         with patch.object(generate, "build_stop_matrices",
                           side_effect=AssertionError("recalculated cached matrices")):
-            second = generate.get_or_create_stop_matrices(graph, businfo, [], route_dir)
+            second = generate.get_or_create_stop_matrices(graph, businfo, [], route_dir, 10)
         assert second == first
+        with patch.object(generate, "build_stop_matrices",
+                          wraps=generate.build_stop_matrices) as rebuild:
+            changed_speed = generate.get_or_create_stop_matrices(
+                graph, businfo, [], route_dir, 20
+            )
+        rebuild.assert_called_once()
+        assert changed_speed[0]["distances_m"] == first[0]["distances_m"]
+        assert changed_speed[1]["times_s"][0][1] == first[1]["times_s"][0][1] / 2
         distance_path = busline_path("distance_matrix", route_dir)
         stale_distance = json.loads(distance_path.read_text(encoding="utf-8"))
         stale_distance["schema_version"] = 1
         write_json(distance_path, stale_distance)
         with patch.object(generate, "build_stop_matrices",
                           wraps=generate.build_stop_matrices) as rebuild:
-            refreshed = generate.get_or_create_stop_matrices(graph, businfo, [], route_dir)
+            refreshed = generate.get_or_create_stop_matrices(
+                graph, businfo, [], route_dir, 10
+            )
         rebuild.assert_called_once()
         assert refreshed == first
 

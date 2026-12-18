@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from bisect import bisect_left
 from collections.abc import Iterable
-from math import ceil, isfinite
+from math import ceil
 from typing import TYPE_CHECKING, Protocol
 
 import networkx as nx
@@ -16,11 +16,9 @@ from utils.graph_utils import GraphNodeIndex
 METERS_PER_KILOMETER = 1000
 SECONDS_PER_HOUR = 3600
 WALKING_SPEED_KMH = 4
-DEFAULT_BUS_SPEED_KMH = 30
 WALKING_SPEED_MPS = WALKING_SPEED_KMH * METERS_PER_KILOMETER / SECONDS_PER_HOUR
-DEFAULT_BUS_SPEED_MPS = DEFAULT_BUS_SPEED_KMH * METERS_PER_KILOMETER / SECONDS_PER_HOUR
-STOP_MATRIX_SCHEMA_VERSION = 2
-STOP_MATRIX_PATH_METHOD = "fastest-time path between each stop pair"
+STOP_MATRIX_SCHEMA_VERSION = 3
+STOP_MATRIX_PATH_METHOD = "shortest-distance path between each stop pair"
 
 if TYPE_CHECKING:
     from maps.area_network import AreaNetwork
@@ -40,55 +38,21 @@ def passes_filters[Candidate](candidate: Candidate, filters: Iterable[CandidateF
     return all(predicate(candidate, net, cfg) for predicate in filters)
 
 
-def maxspeed_mps(value):
-    """Parse an OSM maxspeed value, defaulting to 30 km/h when unavailable."""
-    if isinstance(value, (list, tuple)):
-        value = next((item for item in value if item is not None), None)
-    try:
-        parts = str(value).strip().lower().split()
-        speed_kmh = float(parts[0].split(";")[0])
-        if parts[1:2] in (["mph"], ["mi/h"]):
-            speed_kmh *= 1.609344
-        if not isfinite(speed_kmh) or speed_kmh <= 0:
-            raise ValueError
-    except (IndexError, TypeError, ValueError):
-        return DEFAULT_BUS_SPEED_MPS
-    return speed_kmh * METERS_PER_KILOMETER / SECONDS_PER_HOUR
-
-
-def edge_driving_time_s(edge):
-    """Return travel time for one edge using its speed limit or fallback."""
-    return edge["length"] / maxspeed_mps(edge.get("maxspeed"))
-
-
-def fastest_edge(graph, origin, destination):
-    """Return the fastest parallel edge, if the graph has parallel edges."""
+def shortest_edge(graph, origin, destination):
+    """Return the shortest parallel edge, if the graph has parallel edges."""
     edges = graph.get_edge_data(origin, destination)
     if graph.is_multigraph():
-        return min(edges.values(), key=edge_driving_time_s)
+        return min(edges.values(), key=lambda edge: edge["length"])
     return edges
 
 
-def edge_time_weight(graph):
-    """Build a Dijkstra weight function that handles parallel edges."""
-    def weight(_origin, _destination, edges):
-        options = edges.values() if graph.is_multigraph() else (edges,)
-        return min(map(edge_driving_time_s, options))
-    return weight
+def path_distance_m(graph, path):
+    """Return the road distance along the chosen node path."""
+    return sum(shortest_edge(graph, start, end)["length"]
+               for start, end in zip(path, path[1:]))
 
 
-def path_driving_metrics(graph, path):
-    """Return distance and travel time along the chosen node path."""
-    distance_m = 0
-    travel_time_s = 0
-    for start, end in zip(path, path[1:]):
-        edge = fastest_edge(graph, start, end)
-        distance_m += edge["length"]
-        travel_time_s += edge_driving_time_s(edge)
-    return distance_m, travel_time_s
-
-
-def build_stop_matrices(graph, businfo, places):
+def build_stop_matrices(graph, businfo, places, vehicle_speed_mps):
     """Build direct all-pairs road-distance and travel-time matrices for bus stops."""
     stop_locations = {
         str(stop["stop_id"]): (stop["stop_lat"], stop["stop_lon"])
@@ -106,11 +70,10 @@ def build_stop_matrices(graph, businfo, places):
     stop_ids = sorted(stop_locations)
     distances_m = [[None] * len(stop_ids) for _ in stop_ids]
     times_s = [[None] * len(stop_ids) for _ in stop_ids]
-    time_weight = edge_time_weight(graph)
     for row, origin_stop_id in enumerate(stop_ids):
         origin_node = stop_nodes[origin_stop_id]
         try:
-            times, paths = nx.single_source_dijkstra(graph, origin_node, weight=time_weight)
+            _, paths = nx.single_source_dijkstra(graph, origin_node, weight="length")
         except nx.NodeNotFound:
             continue
         for column, destination_stop_id in enumerate(stop_ids):
@@ -119,13 +82,12 @@ def build_stop_matrices(graph, businfo, places):
                 start_lat, start_lon = stop_locations[origin_stop_id]
                 end_lat, end_lon = stop_locations[destination_stop_id]
                 distance = ox.distance.great_circle(start_lat, start_lon, end_lat, end_lon)
-                travel_time = distance / DEFAULT_BUS_SPEED_MPS
             elif destination_node in paths:
-                distance, travel_time = path_driving_metrics(graph, paths[destination_node])
+                distance = path_distance_m(graph, paths[destination_node])
             else:
                 continue
             distances_m[row][column] = distance
-            times_s[row][column] = travel_time
+            times_s[row][column] = distance / vehicle_speed_mps
     metadata = {
         "source": "saved directed drive graph",
         "method": STOP_MATRIX_PATH_METHOD,
@@ -133,14 +95,17 @@ def build_stop_matrices(graph, businfo, places):
     distance_matrix = {
         "schema_version": STOP_MATRIX_SCHEMA_VERSION,
         "stop_ids": stop_ids, "distances_m": distances_m,
-        "metadata": metadata | {"units": "metres"},
+        "metadata": metadata | {
+            "units": "metres",
+            "vehicle_speed_mps": vehicle_speed_mps,
+        },
     }
     time_matrix = {
         "schema_version": STOP_MATRIX_SCHEMA_VERSION,
         "stop_ids": stop_ids, "times_s": times_s,
         "metadata": metadata | {
             "units": "seconds",
-            "maxspeed_fallback_kmh": DEFAULT_BUS_SPEED_KMH,
+            "vehicle_speed_mps": vehicle_speed_mps,
         },
     }
     return distance_matrix, time_matrix

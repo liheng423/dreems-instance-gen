@@ -12,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/reqreate"))
 from filters.filters import (BASE_REQUEST_FILTERS, BUS_REQUEST_FILTERS,
                              REQUEST_FILTERS, build_stop_matrices,
                              index_route_stop_pairs,
-                             maxspeed_mps,
                              best_bus_stop_pair, passes_filters, request_has_min_bus_coverage,
                              select_bus_stops_by_combined_time,
                              select_scheduled_bus_stops)
@@ -66,12 +65,15 @@ def main():
         ],
         "patterns": [{"stop_ids": ["A", "B", "C", "D"]}],
     }
-    distance_matrix, time_matrix = build_stop_matrices(route_graph, businfo, [])
+    vehicle_speed_mps = 10
+    distance_matrix, time_matrix = build_stop_matrices(
+        route_graph, businfo, [], vehicle_speed_mps
+    )
     stop_positions = {stop_id: index for index, stop_id in enumerate(distance_matrix["stop_ids"])}
     assert distance_matrix["distances_m"][stop_positions["A"]][stop_positions["D"]] == 500
-    assert abs(time_matrix["times_s"][stop_positions["A"]][stop_positions["D"]] - 60) < 1e-9
-    assert distance_matrix["distances_m"][stop_positions["A"]][stop_positions["C"]] == 3500
-    assert abs(time_matrix["times_s"][stop_positions["A"]][stop_positions["C"]] - 150) < 1e-9
+    assert abs(time_matrix["times_s"][stop_positions["A"]][stop_positions["D"]] - 50) < 1e-9
+    assert distance_matrix["distances_m"][stop_positions["A"]][stop_positions["C"]] == 3000
+    assert abs(time_matrix["times_s"][stop_positions["A"]][stop_positions["C"]] - 300) < 1e-9
     assert distance_matrix["distances_m"][stop_positions["C"]][stop_positions["D"]] is None
     assert distance_matrix["distances_m"][stop_positions["D"]][stop_positions["C"]] == 3000
     assert index_route_stop_pairs(businfo) == {
@@ -79,10 +81,6 @@ def main():
         for index, origin in enumerate(("A", "B", "C", "D")[:-1])
         for destination in ("A", "B", "C", "D")[index + 1:]
     }
-    assert maxspeed_mps("50") == 50 * 1000 / 3600
-    assert maxspeed_mps(None) == 30 * 1000 / 3600
-    assert maxspeed_mps("50 mph") == 50 * 1.609344 * 1000 / 3600
-
     access = SimpleNamespace(accessible_stops=Mock(side_effect=lambda point:
         {"A": 150, "C": 50} if point.x == 0.5 else {"B": 150, "D": 50}))
     time_net = SimpleNamespace(walking_distance=access, stop_distances={

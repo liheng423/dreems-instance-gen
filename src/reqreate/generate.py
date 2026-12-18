@@ -230,7 +230,7 @@ def load_config(task, busline_name=None):
     return cfg
 
 
-def read_cached_stop_matrix(path, stop_ids, value_name):
+def read_cached_stop_matrix(path, stop_ids, value_name, vehicle_speed_mps):
     """Return a current, square stop matrix, or None when missing/stale/invalid."""
     try:
         matrix = json.loads(path.read_text(encoding="utf-8"))
@@ -241,13 +241,14 @@ def read_cached_stop_matrix(path, stop_ids, value_name):
     if (matrix.get("schema_version") != STOP_MATRIX_SCHEMA_VERSION
             or matrix.get("stop_ids") != stop_ids
             or metadata.get("method") != STOP_MATRIX_PATH_METHOD
+            or metadata.get("vehicle_speed_mps") != vehicle_speed_mps
             or not isinstance(values, list) or len(values) != len(stop_ids)
             or any(not isinstance(row, list) or len(row) != len(stop_ids) for row in values)):
         return None
     return matrix
 
 
-def get_or_create_stop_matrices(graph, businfo, places, route_directory):
+def get_or_create_stop_matrices(graph, businfo, places, route_directory, vehicle_speed_mps):
     """Load current stop matrices or calculate and save missing/stale ones."""
     distance_path = busline_path("distance_matrix", route_directory)
     time_path = busline_path("time_matrix", route_directory)
@@ -255,10 +256,16 @@ def get_or_create_stop_matrices(graph, businfo, places, route_directory):
         {str(stop["stop_id"]) for stop in businfo["stops"]}
         | {stop["name"].removeprefix("Stop_") for stop in places}
     )
-    distance_matrix = read_cached_stop_matrix(distance_path, stop_ids, "distances_m")
-    time_matrix = read_cached_stop_matrix(time_path, stop_ids, "times_s")
+    distance_matrix = read_cached_stop_matrix(
+        distance_path, stop_ids, "distances_m", vehicle_speed_mps
+    )
+    time_matrix = read_cached_stop_matrix(
+        time_path, stop_ids, "times_s", vehicle_speed_mps
+    )
     if distance_matrix is None or time_matrix is None:
-        new_distance_matrix, new_time_matrix = build_stop_matrices(graph, businfo, places)
+        new_distance_matrix, new_time_matrix = build_stop_matrices(
+            graph, businfo, places, vehicle_speed_mps
+        )
         if distance_matrix is None:
             distance_matrix = new_distance_matrix
             write_json(distance_path, distance_matrix)
@@ -295,7 +302,8 @@ def prepare_network(cfg, area_path, poi_path):
         )
         net.route_departures = index_route_departures(businfo)
         distance_matrix, time_matrix = get_or_create_stop_matrices(
-            net.G_drive, businfo, cfg["places"], route_directory
+            net.G_drive, businfo, cfg["places"], route_directory,
+            cfg["vehicle_speed_mps"],
         )
         net.stop_distances = matrix_lookup(distance_matrix, "distances_m")
         net.route_driving_times = matrix_lookup(time_matrix, "times_s")
